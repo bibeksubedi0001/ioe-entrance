@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase I Report: Bhadaure Eco-Sanitation Project</title>
+    
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- CHART.JS & DATALABELS PLUGIN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    
+    <!-- MATHJAX -->
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Typography - Increased Sizes */
+        html {
+            font-size: 18px;
+        }
+
+        body { 
+            font-family: 'Bitstream Charter', 'Charter', 'Merriweather', 'Times New Roman', serif; 
+            background-color: #F1F5F9; 
+            color: #1e293b; 
+            line-height: 1.6; 
+            font-size: 20px; 
+            margin: 0;
+            padding: 0;
+        }
+        
+        h1, h2, h3, h4, h5, h6 { 
+            font-family: 'Bitstream Charter', 'Charter', 'Merriweather', serif; 
+            font-weight: 700;
+        }
+        
+        /* Navigation */
+        .nav-item {
+            transition: all 0.2s ease-in-out;
+            border-left: 4px solid transparent; 
+            font-family: 'Inter', sans-serif;
+            font-size: 17px; 
+        }
+        .nav-item:hover { background-color: #F1F5F9; }
+        .nav-item.active {
+            background-color: #E0F2FE;
+            border-left-color: #0284C7;
+            color: #0369A1;
+            font-weight: 600;
+        }
+
+        .nav-section-header {
+            padding: 1.25rem 1.25rem 0.5rem 1.25rem;
+            font-size: 14px; 
+            font-weight: 800;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* IOE Slide Styles */
+        :root {
+            --ioe-blue: #003366;
+            --ioe-orange: #b30000;
+            --wl-blue: #0072bc;
+            --white: #ffffff;
+        }
+
+        /* Slider Container */
+        #slider-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px; 
+        }
+
+        .ioe-slide {
+            display: none; 
+            width: 98%; 
+            height: 98%; 
+            background-color: var(--white);
+            flex-direction: column;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            font-family: 'Bitstream Charter', 'Charter', 'Merriweather', serif !important;
+            padding: 2.5rem; 
+            animation: staticFade 0.4s ease-out;
+        }
+
+        .ioe-slide.active {
+            display: flex;
+        }
+
+        @keyframes staticFade {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ioe-slide h1, .ioe-slide h2, .ioe-slide h3, .ioe-slide h4,
+        .ioe-slide p, .ioe-slide li, .ioe-slide span, .ioe-slide div {
+            font-family: 'Bitstream Charter', 'Charter', 'Merriweather', serif !important;
+        }
+
+        .ioe-header {
+            padding: 0 0 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 15px;
+        }
+
+        .ioe-title {
+            color: var(--ioe-blue);
+            font-size: 42px; 
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .dual-logos {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .dual-logos img {
+            height: 60px; 
+            width: auto;
+            object-fit: contain;
+        }
+        
+        .ioe-header-line {
+            width: 100%;
+            height: 6px; 
+            background: linear-gradient(90deg, var(--ioe-blue) 0%, var(--ioe-orange) 50%, var(--wl-blue) 100%);
+            margin-bottom: 25px;
+            border-radius: 3px;
+        }
+
+        .ioe-content {
+            flex-grow: 1;
+            overflow-y: auto; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ioe-footer {
+            display: flex;
+            height: 50px; 
+            width: 100%;
+            gap: 2px;
+            margin-top: auto;
+            flex-shrink: 0;
+            font-size: 18px; 
+        }
+
+        .ioe-footer-accent-left {
+            width: 30px;
+            background-color: var(--ioe-orange);
+        }
+
+        .ioe-footer-main {
+            flex-grow: 1;
+            background-color: var(--ioe-blue);
+            display: flex;
+            align-items: center;
+            padding-left: 20px;
+            justify-content: space-between;
+            padding-right: 20px;
+        }
+
+        .ioe-footer-text {
+            color: var(--white);
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+
+        .ioe-footer-page-num {
+            width: 70px;
+            background-color: var(--ioe-orange);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 22px; 
+        }
+
+        /* Scrollbar */
+        .custom-scroll::-webkit-scrollbar { width: 8px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        
+        .bullet-point {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        .bullet-icon {
+            margin-right: 1rem;
+            margin-top: 0.35rem;
+            color: var(--ioe-orange);
+        }
+
+        /* Helpers */
+        .hidden { display: none !important; }
+        /* Reduced min-height to prevent vertical overflow on crowded slides */
+        .chart-wrapper { position: relative; width: 100%; height: 100%; min-height: 200px; }
+    </style>
+
+
+
+
+
+
+
+<!-- ═══ DARK MODE v3 ═══ -->
+<style id="dark-mode-styles">
+/* ── Toggle button ── */
+.dm-toggle{position:fixed;top:16px;right:16px;z-index:99999;width:44px;height:44px;
+  border-radius:50%;border:1.5px solid #d4cfc5;background:#fdfbf7;color:#2c2c2c;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);transition:all .3s cubic-bezier(.4,0,.2,1);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.dm-toggle:hover{transform:rotate(30deg) scale(1.1);background:#1a3c5e;color:#fff;border-color:#1a3c5e}
+[data-theme="dark"] .dm-toggle{border-color:#3a3d44;background:#1a1d23;color:#e0ddd5}
+[data-theme="dark"] .dm-toggle:hover{background:#5ea3e0;color:#fff;border-color:#5ea3e0}
+
+/* ════════════════════ CORE ════════════════════ */
+[data-theme="dark"]{color-scheme:dark}
+
+/* CSS variable remap */
+[data-theme="dark"]{
+  --ioe-blue:#5ea3e0;--ioe-orange:#e87055;--white:#1a1d23;
+  --accent:#5ea3e0;--accent-light:#1e2a3a;--accent-2:#e87055;--accent-2-lt:#2a1e1a;
+  --paper:#1a1d23;--paper-edge:#22262e;--ink:#e0ddd5;--muted:#9a9a9a;
+  --line:#3a3d44;--soft:#24272e;--gold:#d4a017;--green:#5bb87a;--green-lt:#1a2a1e;
+  --border:#3a3d44}
+
+/* ═══ CATCH-ALL: force all text light ═══
+   This single rule ensures NO text stays dark on dark bg.
+   Specific accent colors are added back below. */
+[data-theme="dark"] body{background:#141720!important;color:#d8d5cd!important}
+[data-theme="dark"] body div,
+[data-theme="dark"] body p,
+[data-theme="dark"] body span,
+[data-theme="dark"] body li,
+[data-theme="dark"] body td,
+[data-theme="dark"] body th,
+[data-theme="dark"] body label,
+[data-theme="dark"] body dt,
+[data-theme="dark"] body dd,
+[data-theme="dark"] body blockquote,
+[data-theme="dark"] body figcaption,
+[data-theme="dark"] body small,
+[data-theme="dark"] body em,
+[data-theme="dark"] body i,
+[data-theme="dark"] body summary,
+[data-theme="dark"] body legend,
+[data-theme="dark"] body details,
+[data-theme="dark"] body mark,
+[data-theme="dark"] body address,
+[data-theme="dark"] body caption,
+[data-theme="dark"] body output{color:#d0cdc5!important}
+
+/* Headings – slightly brighter */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6{color:#e8e5dd!important}
+
+/* Bold */
+[data-theme="dark"] strong,
+[data-theme="dark"] b{color:#e8e5dd!important}
+
+/* Links – blue accent */
+[data-theme="dark"] a{color:#6db3f0!important}
+[data-theme="dark"] a:hover{color:#90c8ff!important}
+
+/* ════════════════════ BORDERS ════════════════════ */
+/* Scope: only direct HTML elements, NOT svg internals */
+[data-theme="dark"] div,
+[data-theme="dark"] p,
+[data-theme="dark"] section,
+[data-theme="dark"] article,
+[data-theme="dark"] aside,
+[data-theme="dark"] nav,
+[data-theme="dark"] header,
+[data-theme="dark"] footer,
+[data-theme="dark"] main,
+[data-theme="dark"] table,
+[data-theme="dark"] tr,
+[data-theme="dark"] td,
+[data-theme="dark"] th,
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea,
+[data-theme="dark"] button,
+[data-theme="dark"] details,
+[data-theme="dark"] summary,
+[data-theme="dark"] hr,
+[data-theme="dark"] ul,
+[data-theme="dark"] ol,
+[data-theme="dark"] li,
+[data-theme="dark"] blockquote,
+[data-theme="dark"] pre,
+[data-theme="dark"] code,
+[data-theme="dark"] figure,
+[data-theme="dark"] figcaption{border-color:#333740!important}
+
+/* ════════════════════ BACKGROUNDS ════════════════════ */
+/* Tailwind light tints */
+[data-theme="dark"] .bg-white{background-color:#1e2028!important}
+[data-theme="dark"] .bg-gray-50{background-color:#1e2028!important}
+[data-theme="dark"] .bg-gray-100{background-color:#1e2028!important}
+[data-theme="dark"] .bg-slate-50{background-color:#1e2028!important}
+[data-theme="dark"] .bg-slate-100{background-color:#1e2028!important}
+[data-theme="dark"] .bg-blue-50{background-color:#1e2028!important}
+[data-theme="dark"] .bg-sky-50{background-color:#1e2028!important}
+[data-theme="dark"] .bg-indigo-50{background-color:#1e2028!important}
+[data-theme="dark"] .bg-emerald-50{background-color:#1e2028!important}
+[data-theme="dark"] .bg-green-50{background-color:#1e2028!important}
+[data-theme="dark"] .bg-amber-50{background-color:#1e2028!important}
+[data-theme="dark"] .bg-yellow-50{background-color:#1e2028!important}
+[data-theme="dark"] .bg-red-50{background-color:#1e2028!important}
+[data-theme="dark"] .bg-rose-50{background-color:#1e2028!important}
+[data-theme="dark"] .bg-orange-50{background-color:#1e2028!important}
+[data-theme="dark"] .bg-teal-50{background-color:#1e2028!important}
+[data-theme="dark"] .bg-cyan-50{background-color:#1e2028!important}
+[data-theme="dark"] .bg-purple-50{background-color:#1e2028!important}
+[data-theme="dark"] .bg-pink-50{background-color:#1e2028!important}
+[data-theme="dark"] .bg-stone-50{background-color:#1e2028!important}
+[data-theme="dark"] .bg-blue-100{background-color:#1e2028!important}
+[data-theme="dark"] .bg-sky-100{background-color:#1e2028!important}
+[data-theme="dark"] .bg-indigo-100{background-color:#1e2028!important}
+[data-theme="dark"] .bg-emerald-100{background-color:#1e2028!important}
+[data-theme="dark"] .bg-green-100{background-color:#1e2028!important}
+[data-theme="dark"] .bg-amber-100{background-color:#1e2028!important}
+[data-theme="dark"] .bg-yellow-100{background-color:#1e2028!important}
+[data-theme="dark"] .bg-red-100{background-color:#1e2028!important}
+[data-theme="dark"] .bg-rose-100{background-color:#1e2028!important}
+[data-theme="dark"] .bg-orange-100{background-color:#1e2028!important}
+[data-theme="dark"] .bg-teal-100{background-color:#1e2028!important}
+[data-theme="dark"] .bg-cyan-100{background-color:#1e2028!important}
+[data-theme="dark"] .bg-purple-100{background-color:#1e2028!important}
+[data-theme="dark"] .bg-pink-100{background-color:#1e2028!important}
+[data-theme="dark"] .bg-stone-100{background-color:#1e2028!important}
+[data-theme="dark"] .bg-gray-200{background-color:#282b33!important}
+[data-theme="dark"] .bg-slate-200{background-color:#282b33!important}
+[data-theme="dark"] .bg-gray-300{background-color:#282b33!important}
+[data-theme="dark"] .bg-slate-300{background-color:#282b33!important}
+
+/* Tailwind dark text → light */
+[data-theme="dark"] .text-gray-900{color:#e0ddd5!important}
+[data-theme="dark"] .text-slate-900{color:#e0ddd5!important}
+[data-theme="dark"] .text-gray-800{color:#e0ddd5!important}
+[data-theme="dark"] .text-slate-800{color:#e0ddd5!important}
+[data-theme="dark"] .text-gray-700{color:#e0ddd5!important}
+[data-theme="dark"] .text-slate-700{color:#e0ddd5!important}
+[data-theme="dark"] .text-black{color:#e0ddd5!important}
+[data-theme="dark"] .text-gray-600{color:#a0a0a0!important}
+[data-theme="dark"] .text-slate-600{color:#a0a0a0!important}
+[data-theme="dark"] .text-gray-500{color:#a0a0a0!important}
+[data-theme="dark"] .text-slate-500{color:#a0a0a0!important}
+[data-theme="dark"] .text-gray-400{color:#888!important}
+[data-theme="dark"] .text-slate-400{color:#888!important}
+[data-theme="dark"] .text-white{color:#e0ddd5!important}
+
+/* ════════════════════ CONTAINERS ════════════════════ */
+[data-theme="dark"] section,
+[data-theme="dark"] article,
+[data-theme="dark"] main,
+[data-theme="dark"] .page,
+[data-theme="dark"] .content{background-color:#1a1d23!important}
+[data-theme="dark"] div[class*="container"]{background-color:#1a1d23!important}
+[data-theme="dark"] div[class*="print-container"]{background-color:#1a1d23!important}
+
+/* ════════════════════ TABLES ════════════════════ */
+[data-theme="dark"] table{background:#1a1d23!important}
+[data-theme="dark"] th{background:#2a3550!important;color:#e0ddd5!important}
+[data-theme="dark"] tr:nth-child(even) td{background:#1e222a!important}
+[data-theme="dark"] tr:nth-child(odd) td{background:#1a1d23!important}
+[data-theme="dark"] tr:hover td{background:#252a34!important}
+[data-theme="dark"] table.dt th{background:#2a3550!important}
+[data-theme="dark"] table.units th{background:#2a3550!important}
+[data-theme="dark"] table.sum th{background:#2a3550!important}
+[data-theme="dark"] .matrix-table th{background:#2a3550!important;color:#e0ddd5!important}
+[data-theme="dark"] .summary-table th{background:#2a3550!important;color:#e0ddd5!important}
+[data-theme="dark"] .comp-table th{background:#2a3550!important;color:#e0ddd5!important}
+
+/* ════════════════════ CODE ════════════════════ */
+[data-theme="dark"] pre{background:#1e222a!important;color:#c8e8a0!important}
+[data-theme="dark"] code{background:#1e222a!important;color:#c8e8a0!important}
+
+/* ════════════════════ FORM ELEMENTS ════════════════════ */
+[data-theme="dark"] input{background-color:#22262e!important;color:#d8d5cd!important}
+[data-theme="dark"] select{background-color:#22262e!important;color:#d8d5cd!important}
+[data-theme="dark"] textarea{background-color:#22262e!important;color:#d8d5cd!important}
+[data-theme="dark"] button:not(.dm-toggle){background-color:#22262e!important;color:#d8d5cd!important}
+[data-theme="dark"] input[type=range]{background:transparent!important}
+
+/* ════════════════════ NAVIGATION ════════════════════ */
+[data-theme="dark"] nav{background-color:#181b22!important}
+[data-theme="dark"] .nav-item{background-color:#181b22!important;color:#d0cdc5!important}
+[data-theme="dark"] .nav-item:hover{background-color:#252a34!important}
+[data-theme="dark"] .nav-item.active{background-color:#1e2a3a!important;color:#6db3f0!important}
+[data-theme="dark"] .sidebar{background-color:#181b22!important}
+[data-theme="dark"] aside{background-color:#181b22!important}
+[data-theme="dark"] .nav-section-title{color:#888!important}
+[data-theme="dark"] .topnav a{color:#6db3f0!important}
+
+/* ════════════════════ TOPBAR / HEADER ════════════════════ */
+[data-theme="dark"] .topbar{background-color:#0d0f13!important;color:#e0ddd5!important}
+[data-theme="dark"] .topbar a{color:#e0ddd5!important}
+[data-theme="dark"] header[class]{background-color:#111318!important}
+[data-theme="dark"] .ch-header{background:#111318!important;color:#e0ddd5!important}
+
+/* ════════════════════ CALLOUT BOXES ════════════════════ */
+[data-theme="dark"] .eq-block{background:#1e222a!important}
+[data-theme="dark"] .note{background:#1e222a!important}
+[data-theme="dark"] .def-box{background:#1e222a!important}
+[data-theme="dark"] .step-box{background:#1e222a!important}
+[data-theme="dark"] .result-box{background:#1e222a!important}
+[data-theme="dark"] .example{background:#191c22!important}
+[data-theme="dark"] .ex-q{background:#1e222a!important}
+[data-theme="dark"] .toc-card{background:#1e222a!important}
+[data-theme="dark"] .exam-note{background:#1e222a!important}
+[data-theme="dark"] .given{background:#1e222a!important}
+[data-theme="dark"] .answer{background:#1e222a!important;color:#e0ddd5!important}
+[data-theme="dark"] .formula-box{background:#1e2a3a!important;border-color:#3a5a8a!important}
+[data-theme="dark"] .formula-box h3{color:#6db3f0!important}
+[data-theme="dark"] .concept-box{background:#2a2518!important;border-color:#6a5a20!important}
+[data-theme="dark"] .concept-box h4{color:#e8a040!important}
+[data-theme="dark"] .derivation{background:#1a2a1e!important;border-color:#2d5a36!important}
+[data-theme="dark"] .derivation h4{color:#5bb87a!important}
+[data-theme="dark"] .warning{background:#2a1a1e!important;border-color:#6a2a2a!important}
+[data-theme="dark"] .warning strong{color:#e87055!important}
+[data-theme="dark"] .method-box{background:#221a2a!important;border-color:#5a2a7a!important}
+[data-theme="dark"] .method-box h4{color:#b080d0!important}
+[data-theme="dark"] .insight{background:#1a1e2a!important;border-color:#3a4a6a!important}
+[data-theme="dark"] .soln-label{background:#5ea3e0!important;color:#111!important}
+[data-theme="dark"] .example .ex-title{border-color:#3a3d44!important}
+
+/* Accordion */
+[data-theme="dark"] details.problem{border-color:#3a3d44!important}
+[data-theme="dark"] details.problem>summary{background:#22262e!important;color:#e0ddd5!important}
+[data-theme="dark"] details.problem[open]>summary{background:#282b33!important}
+
+/* Pills */
+[data-theme="dark"] .pill{border-color:#3a3d44!important}
+[data-theme="dark"] .pill-ch{background:#1e2a3a!important}
+[data-theme="dark"] .pill-yr{background:#2a2518!important}
+[data-theme="dark"] .pill-mk{background:#1a2a1e!important}
+
+/* TOC / Card grid */
+[data-theme="dark"] .toc-grid a{background:#1a1d23!important;color:#6db3f0!important;border-color:#3a3d44!important}
+[data-theme="dark"] .toc-grid a:hover{background:#252a34!important}
+[data-theme="dark"] .card{background:#1a1d23!important;border-color:#3a5a8a!important}
+[data-theme="dark"] .card h3{color:#6db3f0!important}
+[data-theme="dark"] .card a{color:#6db3f0!important;border-color:#3a5a8a!important}
+[data-theme="dark"] .card a:hover{background:#3a5a8a!important;color:#fff!important}
+
+/* Ch nav */
+[data-theme="dark"] .ch-nav a{background:#1a1d23!important;color:#6db3f0!important;border-color:#3a3d44!important}
+[data-theme="dark"] .ch-nav a:hover{background:#252a34!important}
+
+/* ════════════════════ FIGURES ════════════════════ */
+[data-theme="dark"] .fig{background:#1e222a!important;border-color:#3a3d44!important}
+[data-theme="dark"] .svg-wrap{background:#1e222a!important}
+[data-theme="dark"] svg text{fill:#d0cdc5}
+
+/* ════════════════════ FOOTER ════════════════════ */
+[data-theme="dark"] .footer{background:#0d0f13!important;color:#888!important}
+[data-theme="dark"] footer{background:#0d0f13!important;color:#888!important}
+
+/* ════════════════════ IOE SLIDES ════════════════════ */
+[data-theme="dark"] .ioe-slide{background:#1a1d23!important;color:#d8d5cd!important}
+[data-theme="dark"] .slide{background:#1a1d23!important;color:#d8d5cd!important}
+[data-theme="dark"] #slider-container{background:#141720!important}
+[data-theme="dark"] .placeholder-box{background:#1e222a!important;color:#888!important}
+
+/* ════════════════════ GLASS PANELS ════════════════════ */
+[data-theme="dark"] .glass-panel{background:rgba(26,29,35,.75)!important;border-color:#3a3d44!important}
+[data-theme="dark"] .glass-nav{background:rgba(26,29,35,.85)!important;border-color:#3a3d44!important}
+[data-theme="dark"] .slider-card{background:rgba(26,29,35,.6)!important}
+[data-theme="dark"] .slider-card:hover{background:rgba(30,34,42,.9)!important}
+[data-theme="dark"] .kpi-card{background:rgba(26,29,35,.8)!important}
+
+/* ════════════════════ MISC ════════════════════ */
+[data-theme="dark"] .dw-b{background:#1e222a!important}
+[data-theme="dark"] .dw-tb{background:#1a1d23!important}
+[data-theme="dark"] .ctrl-bar button{background:#22262e!important;color:#6db3f0!important;border-color:#3a5a8a!important}
+[data-theme="dark"] .print-btn{background:#1a1d23!important;color:#e0ddd5!important;border-color:#3a3d44!important}
+[data-theme="dark"] .btt{background:#22262e!important;color:#e0ddd5!important}
+[data-theme="dark"] .btt:hover{background:#3a3d44!important}
+[data-theme="dark"] canvas{background:#1e222a!important}
+[data-theme="dark"] hr{border-color:#333740!important;background:#333740!important}
+
+/* ════════════════════ SHADOWS ════════════════════ */
+[data-theme="dark"] [class*="shadow"]{
+  box-shadow:0 4px 20px rgba(0,0,0,.3)!important}
+
+/* ════════════════════ SCROLLBAR ════════════════════ */
+[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#3a3d44}
+[data-theme="dark"] ::-webkit-scrollbar-track{background:#141720}
+
+/* ════════════════════ PRINT ════════════════════ */
+@media print{
+  .dm-toggle{display:none!important}
+  [data-theme="dark"] body{background:#fff!important;color:#000!important}}
+
+/* ════════════════════ TRANSITIONS ════════════════════ */
+body,div,p,a,li,th,td,h1,h2,h3,h4,h5,h6,nav,section,main,header,footer,
+input,select,textarea,button{
+  transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+</style>
+
+</head>
+<body class="flex flex-col md:flex-row h-screen overflow-hidden text-lg">
+<button class="dm-toggle" id="dmToggle" aria-label="Toggle dark mode">&#9790;</button>
+
+<!-- SIDEBAR NAVIGATION -->
+    <aside class="w-full md:w-[380px] bg-white border-r border-slate-200 flex flex-col z-30 shadow-xl md:shadow-none h-auto md:h-full flex-shrink-0 hidden md:flex">
+        <!-- HEADER -->
+        <div class="p-6 bg-slate-900 text-white flex flex-col gap-5">
+            <div class="flex items-center justify-between bg-white p-3 rounded-xl shadow-inner">
+                <img src="wl.jpg" alt="WorldLink" class="h-10 object-contain">
+                <div class="w-px h-12 bg-slate-300"></div>
+                <img src="logo.svg" alt="TU Logo" class="h-12 w-12 object-contain">
+            </div>
+            <div>
+                <div class="text-xs text-sky-400 uppercase tracking-widest font-bold mb-1 font-sans">PHASE I REPORT</div>
+                <h1 class="text-2xl font-bold leading-tight font-serif">Bhadaure Eco-<br>Sanitation Project</h1>
+            </div>
+        </div>
+        
+        <nav class="flex-1 overflow-y-auto py-4 space-y-2 custom-scroll px-3 pb-10">
+            <button onclick="goToSlide(0)" class="nav-item active w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-0">
+                <i class="fas fa-home w-5 text-slate-400 mr-3"></i>Title & Team
+            </button>
+
+            <!-- PART 1: OVERVIEW -->
+            <div class="nav-section-header mt-2">Project Overview</div>
+            
+            <button onclick="goToSlide(1)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-1">
+                <i class="fas fa-file-alt w-5 text-slate-400 mr-3"></i>Executive Summary
+            </button>
+            <button onclick="goToSlide(2)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-2">
+                <i class="fas fa-search-location w-5 text-slate-400 mr-3"></i>Methodology
+            </button>
+
+            <!-- PART 2: BASELINE ANALYSIS -->
+            <div class="nav-section-header mt-2">Baseline Analysis</div>
+            
+            <button onclick="goToSlide(3)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-3">
+                <i class="fas fa-users w-5 text-slate-400 mr-3"></i>Demographics & Structure
+            </button>
+            <button onclick="goToSlide(4)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-4">
+                <i class="fas fa-user-friends w-5 text-slate-400 mr-3"></i>Ethnic Composition
+            </button>
+            <button onclick="goToSlide(5)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-5">
+                <i class="fas fa-balance-scale w-5 text-slate-400 mr-3"></i>Gender & Leadership
+            </button>
+            <button onclick="goToSlide(6)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-6">
+                <i class="fas fa-chart-line w-5 text-slate-400 mr-3"></i>Economic Baseline
+            </button>
+            <button onclick="goToSlide(7)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-7">
+                <i class="fas fa-wheat w-5 text-slate-400 mr-3"></i>Food Security
+            </button>
+
+            <!-- PART 3: WASH MODULE -->
+            <div class="nav-section-header mt-2">WASH Module</div>
+
+            <button onclick="goToSlide(8)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-8">
+                <i class="fas fa-toilet w-5 text-slate-400 mr-3"></i>The Sanitation Gap
+            </button>
+            <button onclick="goToSlide(9)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-9">
+                <i class="fas fa-female w-5 text-slate-400 mr-3"></i>Gendered WASH Impacts
+            </button>
+            <button onclick="goToSlide(10)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-10">
+                <i class="fas fa-faucet w-5 text-slate-400 mr-3"></i>Water Logistics
+            </button>
+            <button onclick="goToSlide(11)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-11">
+                <i class="fas fa-list-ol w-5 text-slate-400 mr-3"></i>Community Priorities
+            </button>
+            <button onclick="goToSlide(12)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-12">
+                <i class="fas fa-image w-5 text-slate-400 mr-3"></i>Field Photo (Priorities 1)
+            </button>
+            <button onclick="goToSlide(13)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-13">
+                <i class="fas fa-image w-5 text-slate-400 mr-3"></i>Field Photo (Priorities 2)
+            </button>
+
+            <!-- PART 4: ENGINEERING & FEASIBILITY -->
+            <div class="nav-section-header mt-2">Technical Feasibility</div>
+
+            <button onclick="goToSlide(14)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-14">
+                <i class="fas fa-layer-group w-5 text-slate-400 mr-3"></i>Surface Observations
+            </button>
+            <button onclick="goToSlide(15)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-15">
+                <i class="fas fa-mountain w-5 text-slate-400 mr-3"></i>Topographical DRR
+            </button>
+            <button onclick="goToSlide(16)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-16">
+                <i class="fas fa-hammer w-5 text-slate-400 mr-3"></i>Foundation Engineering
+            </button>
+            <button onclick="goToSlide(17)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-17">
+                <i class="fas fa-house-damage w-5 text-slate-400 mr-3"></i>Structural Anchorage
+            </button>
+            <button onclick="goToSlide(18)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-18">
+                <i class="fas fa-water w-5 text-slate-400 mr-3"></i>Drainage Mapping
+            </button>
+            <button onclick="goToSlide(19)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-19">
+                <i class="fas fa-image w-5 text-slate-400 mr-3"></i>Field Photo (Drainage)
+            </button>
+            <button onclick="goToSlide(20)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-20">
+                <i class="fas fa-truck-loading w-5 text-slate-400 mr-3"></i>Construction Logistics
+            </button>
+            <button onclick="goToSlide(21)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-21">
+                <i class="fas fa-leaf w-5 text-slate-400 mr-3"></i>Bio-Engineering Solutions
+            </button>
+            <button onclick="goToSlide(22)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-22">
+                <i class="fas fa-seedling w-5 text-slate-400 mr-3"></i>Irrigation Integration
+            </button>
+            <button onclick="goToSlide(23)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-23">
+                <i class="fas fa-clipboard-list w-5 text-slate-400 mr-3"></i>Design Suitability Matrix
+            </button>
+            <button onclick="goToSlide(24)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-24">
+                <i class="fas fa-box w-5 text-slate-400 mr-3"></i>Eco-San Concept
+            </button>
+            <button onclick="goToSlide(25)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-25">
+                <i class="fas fa-image w-5 text-slate-400 mr-3"></i>Field Photo (UDDT)
+            </button>
+
+            <!-- REVIEW -->
+            <div class="nav-section-header mt-2">Conclusion</div>
+            
+            <button onclick="goToSlide(26)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-26">
+                <i class="fas fa-hands-helping w-5 text-slate-400 mr-3"></i>Social Dynamics
+            </button>
+            <button onclick="goToSlide(27)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-27">
+                <i class="fas fa-exclamation-triangle w-5 text-slate-400 mr-3"></i>Risk Register
+            </button>
+            <button onclick="goToSlide(28)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-28">
+                <i class="fas fa-check-circle w-5 text-slate-400 mr-3"></i>Conclusion
+            </button>
+            <button onclick="goToSlide(29)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-29">
+                <i class="fas fa-image w-5 text-slate-400 mr-3"></i>Field Photo (Conclusion)
+            </button>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT AREA (SLIDER) -->
+    <main id="slider-container">
+
+        <!-- DUAL LOGO TEMPLATE -->
+        <div id="logos-template" class="hidden dual-logos">
+            <img src="wl.jpg" alt="WorldLink">
+            <div class="h-12 w-px bg-slate-300"></div>
+            <img src="logo.svg" alt="TU Logo">
+        </div>
+
+        <!-- ================= SLIDE 0: TITLE ================= -->
+        <div class="ioe-slide active" data-index="0">
+            <div class="ioe-content flex flex-col items-center justify-center h-full text-center">
+                <div class="flex items-center justify-center gap-12 mb-10 bg-white p-8 rounded-3xl shadow-md border border-slate-100">
+                    <img src="wl.jpg" alt="WorldLink" class="h-20 object-contain">
+                    <div class="h-24 w-1 bg-slate-200"></div>
+                    <img src="logo.svg" alt="TU Logo" class="h-28 w-28">
+                </div>
+                
+                <div class="text-lg font-bold text-slate-500 uppercase mb-4 tracking-widest">Phase I Field Mobilization Report</div>
+                <div class="text-base text-slate-400 uppercase mb-10">February 20-21, 2026 | Submitted March 15, 2026</div>
+                
+                <h1 class="text-5xl font-black text-[#003366] mb-6 leading-tight max-w-5xl">
+                    Bhadaure Settlement
+                </h1>
+                <h2 class="text-2xl text-slate-600 mb-10 font-normal italic">
+                    WASH Baseline and Technical Reconnaissance
+                </h2>
+                
+                <div class="w-48 h-3 bg-gradient-to-r from-[#003366] via-[#b30000] to-[#0072bc] mb-12 rounded"></div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-lg border border-slate-200 mt-2 w-full max-w-3xl">
+                    <p class="text-2xl font-black text-[#003366] uppercase tracking-widest mb-2">Bhadaure Eco-Sanitation Team</p>
+                    <p class="text-xl text-slate-600 font-bold">IOE Pulchowk Campus</p>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Institute of Engineering, Pulchowk Campus</span></div>
+                <div class="ioe-footer-page-num">1</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 1: EXEC SUMMARY ================= -->
+        <div class="ioe-slide" data-index="1">
+            <div class="ioe-header">
+                <div class="ioe-title">Executive Summary</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content">
+                <p class="text-2xl text-slate-700 mb-10 text-justify bg-white p-8 rounded-2xl shadow-sm border-l-8 border-[#003366] leading-relaxed">
+                    <strong>Objective:</strong> Synthesize socio-economic, technical, and institutional data to determine the feasibility of eco-sanitation interventions in the Bhadaure  Settlement. Goal: Standardized, disaster-resilient infrastructure.
+                </p>
+                <div class="grid grid-cols-2 gap-8 h-full pb-6">
+                    <div class="p-8 bg-red-50 border border-red-200 rounded-2xl shadow-sm flex flex-col justify-center relative overflow-hidden">
+                        <i class="fas fa-toilet absolute -right-6 -bottom-6 text-9xl text-red-200 opacity-50"></i>
+                        <h3 class="font-bold text-3xl text-red-800 mb-3 relative z-10">37.5% Deficit</h3>
+                        <p class="text-xl text-slate-700 relative z-10 leading-relaxed">Lack private sanitation facilities. 29.2% rely on shared toilets; 8.3% practice open defecation.</p>
+                    </div>
+                    <div class="p-8 bg-amber-50 border border-amber-200 rounded-2xl shadow-sm flex flex-col justify-center relative overflow-hidden">
+                        <i class="fas fa-mountain absolute -right-6 -bottom-6 text-9xl text-amber-200 opacity-50"></i>
+                        <h3 class="font-bold text-3xl text-amber-800 mb-3 relative z-10">100% Soil Risk</h3>
+                        <p class="text-xl text-slate-700 relative z-10 leading-relaxed">Expansive, impermeable red clay across sloped terrain renders standard soak-pits structurally unfeasible.</p>
+                    </div>
+                    <div class="p-8 bg-blue-50 border border-blue-200 rounded-2xl shadow-sm flex flex-col justify-center relative overflow-hidden">
+                        <i class="fas fa-tint-slash absolute -right-6 -bottom-6 text-9xl text-blue-200 opacity-50"></i>
+                        <h3 class="font-bold text-3xl text-blue-800 mb-3 relative z-10">Water Scarcity</h3>
+                        <p class="text-xl text-slate-700 relative z-10 leading-relaxed">50.0% travel >5 minutes for water, restricting conventional water-reliant pour-flush systems.</p>
+                    </div>
+                    <div class="p-8 bg-green-50 border border-green-200 rounded-2xl shadow-sm flex flex-col justify-center relative overflow-hidden">
+                        <i class="fas fa-hands-helping absolute -right-6 -bottom-6 text-9xl text-green-200 opacity-50"></i>
+                        <h3 class="font-bold text-3xl text-green-800 mb-3 relative z-10">70.8% Equity</h3>
+                        <p class="text-xl text-slate-700 relative z-10 leading-relaxed">Community is highly motivated, ready to contribute physical labor and local materials ("sweat equity").</p>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Project Overview</span></div>
+                <div class="ioe-footer-page-num">2</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 2: METHODOLOGY (+ Font Size on content) ================= -->
+        <div class="ioe-slide" data-index="2">
+            <div class="ioe-header">
+                <div class="ioe-title">Methodology & Data Aggregation</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content flex flex-col justify-center">
+                <p class="text-2xl text-slate-700 mb-8 text-center px-4 leading-relaxed">
+                    A mixed-methods research design utilizing a <strong>Data Triangulation</strong> approach to simultaneously measure human behavior, physical constraints, and social dynamics.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-5 rounded-2xl border-t-[8px] border-sky-500 shadow-md text-center relative mt-6">
+                        <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-sky-500 text-white rounded-full w-14 h-14 flex items-center justify-center text-2xl shadow-md border-4 border-white">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-2xl mb-2 mt-6">WASH Baseline</h4>
+                        <div class="text-4xl font-black text-sky-600 mb-2">n = 24</div>
+                        <p class="text-lg text-slate-600 font-bold uppercase tracking-wider mb-3 border-b pb-2">Households</p>
+                        <p class="text-lg text-slate-700 text-left leading-relaxed">Targeted individual family units (129 individuals) to establish demographics, income, and sanitation practices.</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border-t-[8px] border-amber-500 shadow-md text-center relative mt-6">
+                        <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-amber-500 text-white rounded-full w-14 h-14 flex items-center justify-center text-2xl shadow-md border-4 border-white">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-2xl mb-2 mt-6">Technical Recon</h4>
+                        <div class="text-4xl font-black text-amber-600 mb-2">n = 8</div>
+                        <p class="text-lg text-slate-600 font-bold uppercase tracking-wider mb-3 border-b pb-2">Plots Sampled</p>
+                        <p class="text-lg text-slate-700 text-left leading-relaxed">Evaluated physical constraints: topographical gradients, surface soil characteristics, and foundational requirements.</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border-t-[8px] border-purple-500 shadow-md text-center relative mt-6">
+                        <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-purple-500 text-white rounded-full w-14 h-14 flex items-center justify-center text-2xl shadow-md border-4 border-white">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-2xl mb-2 mt-6">Neighboring Community</h4>
+                        <div class="text-4xl font-black text-purple-600 mb-2">n = 4</div>
+                        <p class="text-lg text-slate-600 font-bold uppercase tracking-wider mb-3 border-b pb-2">Adjacent Households</p>
+                        <p class="text-lg text-slate-700 text-left leading-relaxed">Assessed the nearer community of Bhadaure to contextualize shared challenges and broader social dynamics.</p>
+                    </div>
+                </div>
+                <div class="mt-8 bg-[#003366] text-white py-3 px-6 rounded-xl text-center shadow-lg text-xl">
+                    <i class="fas fa-satellite mr-3 text-blue-300 text-2xl"></i> Fieldwork executed in Feb 2026 using digital surveys with precise GPS mapping.
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Project Overview</span></div>
+                <div class="ioe-footer-page-num">3</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 3: DEMOGRAPHICS ================= -->
+        <div class="ioe-slide" data-index="3">
+            <div class="ioe-header">
+                <div class="ioe-title">Demographics & Household Structure</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 h-full items-center">
+                    <div class="flex flex-col">
+                        <h3 class="text-3xl font-bold text-[#003366] mb-6 border-b-4 border-slate-200 pb-3">Population Dynamics</h3>
+                        <p class="text-xl text-slate-700 mb-8 leading-relaxed">
+                            The settlement exhibits moderate-to-high population density. Understanding the structure is key for sizing sanitation facilities appropriately.
+                        </p>
+                        <ul class="space-y-6 mb-8 text-xl text-slate-700">
+                            <li class="bullet-point"><i class="fas fa-users bullet-icon text-2xl mt-1"></i><div><strong>Household Size:</strong> Average is 5.4 individuals (ranging from 2 to 11 members per roof).</div></li>
+                            <li class="bullet-point"><i class="fas fa-home bullet-icon text-2xl mt-1"></i><div><strong>Family Typology:</strong> The vast majority operate as Nuclear families, suggesting sanitation will be managed by individual units rather than large extended compounds.</div></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flex flex-col bg-white p-8 rounded-3xl border border-slate-200 shadow-2xl h-full justify-center">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-6 text-center">Family Typology</h3>
+                        <div class="chart-wrapper flex-grow flex items-center justify-center">
+                            <canvas id="chart-family-type"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Baseline Analysis</span></div>
+                <div class="ioe-footer-page-num">4</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 4: ETHNICITY ================= -->
+        <div class="ioe-slide" data-index="4">
+            <div class="ioe-header">
+                <div class="ioe-title">Ethnic Composition & Stability</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 h-full items-center">
+                    <div class="flex flex-col bg-white p-8 rounded-3xl border border-slate-200 shadow-2xl h-full justify-center">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-6 text-center">Ethnic Breakdown</h3>
+                        <div class="chart-wrapper flex-grow flex items-center justify-center">
+                            <canvas id="chart-ethnicity"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col space-y-8">
+                        <div class="bg-orange-50 p-8 rounded-2xl border-l-[10px] border-orange-500 shadow-md">
+                            <h3 class="text-2xl font-bold text-orange-900 mb-3"><i class="fas fa-users text-orange-500 mr-3"></i>Social Validation</h3>
+                            <p class="text-xl text-slate-700 leading-relaxed">
+                                The settlement is ethnically homogeneous, consisting entirely of historically marginalized communities (Sarki & Kami). This uniform marginalization validates the absolute necessity of external/CSR intervention where market-driven models have failed.
+                            </p>
+                        </div>
+                        
+                        <div class="bg-green-50 p-8 rounded-2xl border-l-[10px] border-green-600 shadow-md">
+                            <h3 class="text-2xl font-bold text-green-900 mb-3"><i class="fas fa-map-marker-alt text-green-600 mr-3"></i>Residency Stability</h3>
+                            <p class="text-xl text-slate-700 leading-relaxed">
+                                An overwhelming <strong>91.7%</strong> of households are native to the settlement. This exceptional stability guarantees that capital invested in infrastructure will serve a permanent, vested population unlikely to abandon the site.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Baseline Analysis</span></div>
+                <div class="ioe-footer-page-num">5</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 5: GENDER & LEADERSHIP (+ Font Size on content) ================= -->
+        <div class="ioe-slide" data-index="5">
+            <div class="ioe-header">
+                <div class="ioe-title">Gender Representation & Leadership</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 h-full">
+                    <div class="flex flex-col">
+                        <h3 class="text-3xl font-bold text-[#003366] mb-4 border-b-4 border-slate-200 pb-2">The Decision Paradox</h3>
+                        <p class="text-xl text-slate-700 mb-6 text-justify leading-relaxed">
+                            An analysis of the respondent data reveals a critical divergence between household leadership and domestic engagement regarding WASH issues.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-purple-50 p-5 rounded-xl border border-purple-200 shadow-sm">
+                                <h4 class="font-bold text-purple-900 text-2xl mb-2"><i class="fas fa-venus mr-3"></i>The Data Advantage</h4>
+                                <p class="text-slate-700 text-lg leading-relaxed">Women overwhelmingly answered the survey (71%). Data regarding sanitation deficits, menstrual hygiene, and water burdens is deeply accurate and lived.</p>
+                            </div>
+                            <div class="bg-blue-50 p-5 rounded-xl border border-blue-200 shadow-sm">
+                                <h4 class="font-bold text-blue-900 text-2xl mb-2"><i class="fas fa-mars mr-3"></i>Financial Control</h4>
+                                <p class="text-slate-700 text-lg leading-relaxed">Conversely, 82.6% of households are male-headed. Final financial and structural approvals are male-led.</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 p-5 bg-slate-100 rounded-xl text-slate-700 text-lg italic border-l-[4px] border-slate-400 shadow-inner">
+                            <strong>Conclusion:</strong> Mobilization must explicitly engage both genders to secure construction approvals while ensuring designs meet female hygiene needs.
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col bg-white p-6 rounded-3xl border border-slate-200 shadow-xl h-full justify-center">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 text-center">Respondents vs Head of Household</h3>
+                        <div class="chart-wrapper h-full min-h-[250px] flex-grow">
+                            <canvas id="chart-gender"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Baseline Analysis</span></div>
+                <div class="ioe-footer-page-num">6</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 6: ECONOMIC BASELINE (+ Font Size on content) ================= -->
+        <div class="ioe-slide" data-index="6">
+            <div class="ioe-header">
+                <div class="ioe-title">Economic Baseline & Vulnerability</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 h-full">
+                    <div class="flex flex-col bg-white p-6 rounded-3xl border border-slate-200 shadow-xl h-full justify-center">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 text-center">Income Brackets (Monthly NPR)</h3>
+                        <div class="chart-wrapper flex-grow min-h-[250px]">
+                            <canvas id="chart-income"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6 flex flex-col justify-center">
+                        <h3 class="text-3xl font-bold text-[#003366] mb-2 border-b-4 border-slate-200 pb-2">Financial Polarity</h3>
+                        
+                        <div class="bg-red-50 p-6 rounded-2xl border-l-[8px] border-red-500 shadow-md">
+                            <h4 class="font-bold text-red-900 text-2xl mb-2"><i class="fas fa-wallet mr-3"></i>Extreme Vulnerability</h4>
+                            <p class="text-xl text-slate-700 leading-relaxed">
+                                <strong>45.9%</strong> survive on &lt; 15,000 NPR monthly (with 16.7% earning under 5,000 NPR). Expecting this segment to self-fund high-quality toilets is financially impossible.
+                            </p>
+                        </div>
+
+                        <div class="bg-blue-50 p-6 rounded-2xl border-l-[8px] border-blue-500 shadow-md">
+                            <h4 class="font-bold text-blue-900 text-2xl mb-2"><i class="fas fa-plane-departure mr-3"></i>Remittance Dependency</h4>
+                            <p class="text-xl text-slate-700 leading-relaxed">
+                                Conversely, 29.2% earn &gt; 30,000 NPR, likely driven by overseas remittance (compounding the out-migration of working-age males noted by surveyors).
+                            </p>
+                        </div>
+
+                        <div class="bg-amber-50 p-6 rounded-2xl border-l-[8px] border-amber-500 shadow-md">
+                            <h4 class="font-bold text-amber-900 text-2xl mb-2"><i class="fas fa-hammer mr-3"></i>Unstable Sources</h4>
+                            <p class="text-xl text-slate-700 leading-relaxed">
+                                The largest segments rely exclusively on unstable Daily Wage labor (23.8%) and subsistence farming.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Baseline Analysis</span></div>
+                <div class="ioe-footer-page-num">7</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 7: FOOD & LAND ================= -->
+        <div class="ioe-slide" data-index="7">
+            <div class="ioe-header">
+                <div class="ioe-title">Food Security & Land Ownership</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 h-full items-center">
+                    <div class="flex flex-col space-y-10">
+                        <div>
+                            <h3 class="text-3xl font-bold text-amber-800 mb-4 border-b-4 border-amber-200 pb-3">Food Insecurity</h3>
+                            <p class="text-xl text-slate-700 mb-6 leading-relaxed">
+                                Economic fragility is starkly reflected in food security metrics. Only 29.2% of households produce enough food to last year-round. 
+                            </p>
+                            <p class="text-xl text-red-700 font-bold bg-red-50 p-5 rounded-xl border border-red-200 shadow-sm">
+                                Alarmingly, 29.2% face severe food insecurity, producing only enough for 6 months or less.
+                            </p>
+                        </div>
+                        
+                        <div class="bg-green-50 p-8 rounded-3xl border border-green-200 shadow-lg relative overflow-hidden">
+                            <i class="fas fa-map-signs absolute -right-6 -bottom-6 text-9xl text-green-200 opacity-50"></i>
+                            <h3 class="text-2xl font-bold text-green-900 mb-3 relative z-10"><i class="fas fa-check-circle mr-3"></i>Strategic Asset: Land Tenure</h3>
+                            <p class="text-xl text-slate-800 relative z-10 leading-relaxed">
+                                Despite extreme financial insecurity, <strong>100%</strong> of surveyed households legally own their land. This eliminates legal risks of building on squatter land and guarantees that permanent capital investments (retaining walls, septic vaults) are fully protected.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col bg-white p-8 rounded-3xl border border-slate-200 shadow-2xl h-full justify-center">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-6 text-center">Food Security Duration</h3>
+                        <div class="chart-wrapper flex-grow flex items-center justify-center">
+                            <canvas id="chart-food"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Baseline Analysis</span></div>
+                <div class="ioe-footer-page-num">8</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 8: SANITATION GAP (+ Font Size on content) ================= -->
+        <div class="ioe-slide" data-index="8">
+            <div class="ioe-header">
+                <div class="ioe-title">The Sanitation Gap</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content">
+                <p class="text-3xl text-slate-700 mb-6 text-center border-b-4 pb-4">
+                    <strong>37.5%</strong> of the settlement operates without private sanitation.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 h-full">
+                    <div class="flex flex-col bg-white p-6 rounded-3xl border border-slate-200 shadow-xl justify-center h-full">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 text-center">Current Facility Distribution</h3>
+                        <div class="chart-wrapper flex-grow min-h-[250px]">
+                            <canvas id="chart-sanitation"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col justify-center space-y-6">
+                        <div class="bg-orange-50 p-6 rounded-2xl shadow-md border border-orange-200 flex items-start">
+                            <i class="fas fa-users text-4xl text-orange-400 mr-5 mt-1"></i>
+                            <div>
+                                <h4 class="text-2xl font-bold text-orange-900 mb-2">Shared Facilities (29.2%)</h4>
+                                <p class="text-lg text-slate-700 leading-relaxed">While an improvement over open fields, these quickly degrade due to a lack of defined ownership and coordinated cleaning schedules, leading to rapid pathogen spread.</p>
+                            </div>
+                        </div>
+                        <div class="bg-red-50 p-6 rounded-2xl shadow-md border border-red-200 flex items-start">
+                            <i class="fas fa-tree text-4xl text-red-400 mr-5 mt-1"></i>
+                            <div>
+                                <h4 class="text-2xl font-bold text-red-900 mb-2">Open Defecation (8.3%)</h4>
+                                <p class="text-lg text-slate-700 leading-relaxed">A persistent minority still practices OD in nearby forests, posing severe contamination risks to local groundwater and surface runoff during the monsoon.</p>
+                            </div>
+                        </div>
+                        <div class="bg-[#003366] text-white p-4 rounded-2xl shadow-lg text-center font-bold text-2xl uppercase tracking-wider">
+                            Target Demographic: The 37.5% Deficit
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">WASH Module</span></div>
+                <div class="ioe-footer-page-num">9</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 9: GENDERED WASH (+ Font Size on content) ================= -->
+        <div class="ioe-slide" data-index="9">
+            <div class="ioe-header">
+                <div class="ioe-title">Gendered Impacts of WASH Deficits</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content">
+                <p class="text-2xl text-slate-700 mb-8 bg-pink-50 p-5 rounded-2xl border border-pink-200 text-center shadow-sm">
+                    Sanitation deficits disproportionately impact women. <strong>70.6%</strong> of female respondents confirmed acute challenges.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 h-full">
+                    <div class="flex flex-col bg-white p-8 rounded-3xl border border-slate-200 shadow-xl h-full justify-center">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-6 text-center">Specific Vulnerabilities Reported</h3>
+                        <div class="chart-wrapper flex-grow min-h-[250px]">
+                            <canvas id="chart-wash-impacts"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-[#003366] text-white p-10 rounded-3xl shadow-xl flex flex-col justify-center">
+                        <h3 class="text-3xl font-bold text-white mb-8 border-b-4 border-blue-800 pb-4"><i class="fas fa-tools text-pink-400 mr-4"></i>Engineering Mandates</h3>
+                        <p class="text-blue-100 mb-8 text-xl">The new eco-toilets must explicitly address these data points:</p>
+                        <ul class="space-y-6 text-xl font-medium">
+                            <li class="flex items-start">
+                                <div class="bg-green-500 rounded-full p-3 mr-5 text-white shadow"><i class="fas fa-lock"></i></div>
+                                <div><strong>Secure Hardware:</strong> Internal lockable doors to guarantee absolute privacy and safety.</div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-blue-500 rounded-full p-3 mr-5 text-white shadow"><i class="fas fa-tint px-2"></i></div>
+                                <div><strong>Hygiene Logistics:</strong> Localized internal water storage (small tanks) inside the unit to manage menstrual hygiene.</div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-yellow-500 rounded-full p-3 mr-5 text-white shadow"><i class="fas fa-sun"></i></div>
+                                <div><strong>Passive Lighting:</strong> Translucent roofing sheets to provide natural light for safety at dawn/dusk.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">WASH Module</span></div>
+                <div class="ioe-footer-page-num">10</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 10: WATER LOGISTICS (+ Font Size on content) ================= -->
+        <div class="ioe-slide" data-index="10">
+            <div class="ioe-header">
+                <div class="ioe-title">Water Accessibility & Logistics</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 h-full items-center">
+                    <div class="flex flex-col bg-white p-8 rounded-3xl border border-slate-200 shadow-xl h-full justify-center">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-3 text-center">Commute Time to Water Source</h3>
+                        <p class="text-center text-lg text-red-500 font-bold mb-6 italic">Critical failure point for pour-flush systems.</p>
+                        <div class="chart-wrapper flex-grow flex items-center justify-center">
+                            <canvas id="chart-water"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8 flex flex-col justify-center">
+                        <div class="bg-blue-50 p-8 rounded-2xl border border-blue-200 shadow-md">
+                            <h4 class="font-bold text-blue-900 text-2xl mb-4"><i class="fas fa-faucet mr-3"></i>Primary Sources</h4>
+                            <ul class="text-xl text-slate-700 space-y-3">
+                                <li><strong>100%</strong> rely on Springs/Padhero for drinking water.</li>
+                                <li><strong>58.3%</strong> utilize metered pipe taps for other uses.</li>
+                                <li>Water is available year-round (no seasonal drying).</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-red-50 p-8 rounded-2xl border-l-[10px] border-red-500 shadow-md">
+                            <h4 class="font-bold text-red-900 text-2xl mb-4"><i class="fas fa-weight-hanging mr-3"></i>The Hauling Burden</h4>
+                            <p class="text-xl text-slate-800 leading-relaxed">
+                                A standard pour-flush toilet requires 3 to 5 liters of water per flush. For the <strong>50%</strong> of households situated >5 minutes from a tap, forcing them to haul hundreds of liters of water uphill weekly merely to flush a toilet is socially unsustainable.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">WASH Module</span></div>
+                <div class="ioe-footer-page-num">11</div>
+            </div>
+        </div>
+<!-- ================= SLIDE 12: PHOTO - 2.jpg ================= -->
+<div class="ioe-slide" data-index="11">
+    <div class="ioe-header">
+        <div class="ioe-title">Field Documentation</div>
+        <div class="slide-logo-container"></div>
+    </div>
+    <div class="ioe-header-line"></div>
+    <div class="ioe-content flex items-center justify-center bg-slate-50 p-6">
+        <img src="2.jpg" alt="Field Documentation" class="max-w-full max-h-full object-contain rounded-2xl shadow-2xl">
+    </div>
+    <div class="ioe-footer">
+        <div class="ioe-footer-accent-left"></div>
+        <div class="ioe-footer-main"><span class="ioe-footer-text">WASH Module</span></div>
+        <div class="ioe-footer-page-num">12</div>
+    </div>
+</div>
+
+<!-- ================= SLIDE 13: PHOTO - 3.jpg ================= -->
+<div class="ioe-slide" data-index="12">
+    <div class="ioe-header">
+        <div class="ioe-title">Field Documentation</div>
+        <div class="slide-logo-container"></div>
+    </div>
+    <div class="ioe-header-line"></div>
+    <div class="ioe-content flex items-center justify-center bg-slate-50 p-6">
+        <img src="3.jpg" alt="Field Documentation" class="max-w-full max-h-full object-contain rounded-2xl shadow-2xl">
+    </div>
+    <div class="ioe-footer">
+        <div class="ioe-footer-accent-left"></div>
+        <div class="ioe-footer-main"><span class="ioe-footer-text">WASH Module</span></div>
+        <div class="ioe-footer-page-num">13</div>
+    </div>
+</div>
+        <!-- ================= SLIDE 11: PRIORITIES ================= -->
+        <div class="ioe-slide" data-index="13">
+            <div class="ioe-header">
+                <div class="ioe-title">Community Prioritization</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content">
+                <h3 class="text-3xl font-bold text-slate-800 mb-8 text-center border-b-2 pb-4">Systemic Challenge Rankings</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 h-full">
+                    <div class="flex flex-col bg-white p-8 rounded-3xl border border-slate-200 shadow-2xl h-full justify-center">
+                        <div class="chart-wrapper flex-grow">
+                            <canvas id="chart-priorities"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col justify-center space-y-8">
+                        <div class="bg-[#003366] text-white p-10 rounded-3xl shadow-xl relative overflow-hidden">
+                            <i class="fas fa-bullhorn absolute -right-2 -bottom-2 text-9xl text-blue-800 opacity-50"></i>
+                            <h4 class="text-3xl font-bold mb-4 relative z-10">Priority 1: Sanitation</h4>
+                            <p class="text-xl text-blue-100 relative z-10 leading-relaxed">
+                                <strong>42.0%</strong> explicitly ranked "Toilet / Sanitation" as their absolute #1 need, far surpassing Unemployment (10.5%). Secondary concerns featured Lack of Education (41.7% of Priority 2).
+                            </p>
+                        </div>
+                        <div class="bg-green-50 p-8 rounded-2xl border-l-[10px] border-green-500 shadow-md">
+                            <h4 class="text-2xl font-bold text-green-900 mb-3"><i class="fas fa-seedling mr-3"></i>Actionable Insight</h4>
+                            <p class="text-xl text-slate-800 leading-relaxed">
+                                The community is not having this project forced upon them; they are actively requesting it. This high level of <strong>organic demand</strong> directly correlates with the exceptional willingness to contribute physical labor (70.8%).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">WASH Module</span></div>
+                <div class="ioe-footer-page-num">14</div>
+            </div>
+        </div>
+
+        
+
+        <!-- ================= SLIDE 14: SUBSURFACE PROFILE ================= -->
+        <div class="ioe-slide" data-index="14">
+            <div class="ioe-header">
+                <div class="ioe-title">Geotechnical Baseline: Surface Observations</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content">
+                <p class="text-xl text-slate-800 mb-8 bg-amber-50 p-4 rounded-xl border border-amber-200 text-center shadow-sm">
+                    <strong>Universal Baseline:</strong> 100% of surveyed plots present highly restrictive physical conditions based on surface observations.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 h-full">
+                    <div class="bg-white p-8 rounded-3xl shadow-2xl border-t-[10px] border-red-500 flex flex-col justify-center h-full">
+                        <h3 class="text-3xl font-bold text-red-800 mb-6 border-b-2 border-red-100 pb-3"><i class="fas fa-layer-group mr-3"></i>Red Clayey Soil</h3>
+                        <p class="text-xl text-slate-700 leading-relaxed mb-6">
+                            The predominant soil type observed across all sampled plots is red clay. This presents two critical engineering challenges that must dictate design choices:
+                        </p>
+                    </div>
+
+                    <div class="space-y-8 flex flex-col justify-center">
+                        <div class="bg-red-50 p-6 rounded-2xl border border-red-200 shadow-md">
+                            <h4 class="font-bold text-slate-800 text-2xl mb-3">1. Impermeability (Percolation Failure)</h4>
+                            <p class="text-xl text-slate-700 leading-relaxed">Extremely low hydraulic conductivity. If standard soak pits are constructed here, the effluent will not drain into the soil. The pits will inevitably pool and overflow, causing severe biological hazards at the surface.</p>
+                        </div>
+                        <div class="bg-amber-50 p-6 rounded-2xl border border-amber-200 shadow-md">
+                            <h4 class="font-bold text-slate-800 text-2xl mb-3">2. Expansive Nature (Shrink-Swell)</h4>
+                            <p class="text-xl text-slate-700 leading-relaxed">This soil type swells massively during the monsoon season and shrinks during the dry winter. This continuous movement induces immense lateral and upward pressure, cracking standard rigid masonry walls easily.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Engineering & Feasibility</span></div>
+                <div class="ioe-footer-page-num">15</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 13: TOPOGRAPHICAL DRR ================= -->
+        <div class="ioe-slide" data-index="15">
+            <div class="ioe-header">
+                <div class="ioe-title">Topography & Disaster Risk Reduction</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 h-full">
+                    <div class="flex flex-col space-y-8 justify-center">
+                        <h3 class="text-3xl font-bold text-amber-800 mb-2 border-b-4 border-amber-200 pb-3"><i class="fas fa-mountain mr-3"></i>Sloped Terrain Vulnerability</h3>
+                        <p class="text-xl text-slate-700 leading-relaxed">
+                            The settlement is situated on gentle to steep slopes. Combined with the expansive clay, this topography creates severe landslide and erosion risks during the monsoon season. 
+                        </p>
+                        <div class="bg-amber-50 p-6 rounded-2xl border-l-[10px] border-amber-500 shadow-md">
+                            <p class="text-xl text-slate-800 leading-relaxed font-bold">
+                                Standard flat-plain designs will categorically fail in this environment without significant modification.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-3xl shadow-2xl border-t-[10px] border-[#003366] flex flex-col justify-center">
+                        <h4 class="font-bold text-slate-800 text-2xl mb-6">Mandated Structural Upgrades:</h4>
+                        <ul class="space-y-6 text-xl text-slate-800 font-medium">
+                            <li class="flex items-start">
+                                <i class="fas fa-tools text-amber-500 mr-4 text-3xl mt-1"></i>
+                                <div><strong>No Slab-On-Grade:</strong> Standard shallow slabs are vulnerable to washing out.</div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-tools text-amber-500 mr-4 text-3xl mt-1"></i>
+                                <div><strong>Aggressive Site Grading:</strong> Required to divert water away from the structure.</div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-tools text-amber-500 mr-4 text-3xl mt-1"></i>
+                                <div><strong>Cut-and-Fill Terracing:</strong> Mandatory to establish stable platforms for superstructures.</div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-tools text-amber-500 mr-4 text-3xl mt-1"></i>
+                                <div><strong>Plinth Protection:</strong> Concrete aprons around the base are necessary to manage surface runoff and prevent under-scouring.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Engineering & Feasibility</span></div>
+                <div class="ioe-footer-page-num">16</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 14: FOUNDATION ENGINEERING ================= -->
+        <div class="ioe-slide" data-index="16">
+            <div class="ioe-header">
+                <div class="ioe-title">Foundation Engineering</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content">
+                <p class="text-2xl text-slate-700 mb-10 text-center bg-[#F1F5F9] p-6 rounded-2xl border border-slate-300 shadow-sm">
+                    To counteract the highly sloped terrain and loose, expansive red clayey soil, standard excavations are at extremely high risk of collapse and differential settlement.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 h-full">
+                    <div class="bg-white p-8 rounded-3xl shadow-lg border-t-[8px] border-indigo-600 flex flex-col">
+                        <div class="bg-indigo-100 rounded-full w-20 h-20 flex items-center justify-center mb-6">
+                            <i class="fas fa-layer-group text-4xl text-indigo-700"></i>
+                        </div>
+                        <h4 class="font-bold text-2xl text-slate-800 mb-4">Continuous Strip Footings</h4>
+                        <p class="text-lg text-slate-700 leading-relaxed flex-grow">
+                            <strong>Mandate:</strong> Isolated column footings are strictly prohibited. The substructure must utilize a continuous strip foundation (rubble stone masonry or reinforced concrete) excavated well below the active moisture zone to mitigate differential settlement.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-3xl shadow-lg border-t-[8px] border-amber-600 flex flex-col">
+                        <div class="bg-amber-100 rounded-full w-20 h-20 flex items-center justify-center mb-6">
+                            <i class="fas fa-cubes text-4xl text-amber-700"></i>
+                        </div>
+                        <h4 class="font-bold text-2xl text-slate-800 mb-4">Stone Masonry Lining</h4>
+                        <p class="text-lg text-slate-700 leading-relaxed flex-grow">
+                            <strong>Mandate:</strong> For any underground pits (if a modified pour-flush is conditionally approved), a robust partial stone masonry lining must be provided. The surveyor field notes explicitly emphasize this to prevent pit wall collapse in the wet clay.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-3xl shadow-lg border-t-[8px] border-teal-600 flex flex-col">
+                        <div class="bg-teal-100 rounded-full w-20 h-20 flex items-center justify-center mb-6">
+                            <i class="fas fa-stream text-4xl text-teal-700"></i>
+                        </div>
+                        <h4 class="font-bold text-2xl text-slate-800 mb-4">Stepped Foundations</h4>
+                        <p class="text-lg text-slate-700 leading-relaxed flex-grow">
+                            <strong>Mandate:</strong> Due to sloped topography, foundations must be stepped, adapting to the natural contour of the hill. This minimizes the need for dangerously deep excavations on the uphill side while maintaining integrity.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Engineering & Feasibility</span></div>
+                <div class="ioe-footer-page-num">17</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 15: STRUCTURAL ANCHORAGE ================= -->
+        <div class="ioe-slide" data-index="17">
+            <div class="ioe-header">
+                <div class="ioe-title">Structural Anchorage & Wind Hazards</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 h-full">
+                    
+                    <div class="flex flex-col space-y-8 justify-center">
+                        <h3 class="text-3xl font-bold text-[#003366] mb-2 border-b-4 border-slate-200 pb-3">Wind & Uplift Vulnerability</h3>
+                        <p class="text-xl text-slate-700 leading-relaxed">
+                            Many homes and existing structures in Bhadaure were built using post-2015 earthquake relief funds, heavily utilizing lightweight materials like Corrugated Galvanized Iron (CGI) tin sheets.
+                        </p>
+                        
+                        <div class="bg-red-50 p-8 rounded-3xl border-l-[10px] border-red-500 shadow-md">
+                            <h4 class="font-bold text-red-900 text-2xl mb-3"><i class="fas fa-wind mr-3"></i>The Threat</h4>
+                            <p class="text-xl text-slate-700 leading-relaxed">
+                                High-velocity evening winds flowing through the hilly terrain regularly threaten these lightweight roofs. Surveyor notes highlight that locals currently use heavy stones to press roofs down—a highly unsafe, temporary fix.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-3xl shadow-2xl border-t-[10px] border-[#003366] flex flex-col justify-center">
+                        <h3 class="text-3xl font-bold text-slate-800 mb-6"><i class="fas fa-house-damage mr-3 text-amber-500"></i>Anchorage Mandates</h3>
+                        <ul class="space-y-6 text-xl text-slate-700">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-4 text-3xl"></i>
+                                <div><strong>Ferrocement Priority:</strong> Where budget allows, prioritize heavy ferrocement slab roofs over tin sheets for sanitation units.</div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-4 text-3xl"></i>
+                                <div><strong>J-Bolts & Washers:</strong> If CGI sheets must be used, they must be secured using J-bolts with large washers at close spacing to purlins.</div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-4 text-3xl"></i>
+                                <div><strong>Continuous Ring Beam:</strong> Purlins must be tied down to a continuous wooden or RCC ring beam.</div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-4 text-3xl"></i>
+                                <div><strong>GI Straps:</strong> Utilize GI (Galvanized Iron) straps for robust wall-to-roof anchorage.</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Engineering & Feasibility</span></div>
+                <div class="ioe-footer-page-num">18</div>
+            </div>
+        </div>
+<!-- ================= SLIDE 19: PHOTO - 4.jpg ================= -->
+<div class="ioe-slide" data-index="18">
+    <div class="ioe-header">
+        <div class="ioe-title">Field Documentation</div>
+        <div class="slide-logo-container"></div>
+    </div>
+    <div class="ioe-header-line"></div>
+    <div class="ioe-content flex items-center justify-center bg-slate-50 p-6">
+        <img src="4.jpg" alt="Drainage Area Field Photo"
+            class="max-w-full max-h-full object-contain rounded-2xl shadow-2xl">
+    </div>
+    <div class="ioe-footer">
+        <div class="ioe-footer-accent-left"></div>
+        <div class="ioe-footer-main"><span class="ioe-footer-text">Engineering &amp; Feasibility</span></div>
+        <div class="ioe-footer-page-num">19</div>
+    </div>
+</div>
+        <!-- ================= SLIDE 16: DRAINAGE MAPPING ================= -->
+        <div class="ioe-slide" data-index="19">
+            <div class="ioe-header">
+                <div class="ioe-title">Drainage & Topographical Mapping</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content flex flex-col items-center">
+                <p class="text-2xl text-slate-700 mb-6 text-center">Identifying high-risk water accumulation zones across the settlement.</p>
+                
+                <!-- Map -->
+                <div class="w-full max-w-5xl bg-slate-100 rounded-2xl overflow-hidden shadow-inner border-4 border-slate-300 relative h-[450px] mb-6 flex justify-center items-center">
+                    <img src="bdm.png" alt="Drainage and Topographical Map" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/1000x450/cbd5e1/475569?text=Drainage+Map+Placeholder+(bdm.png)'">
+                </div>
+
+                <div class="bg-blue-50 p-6 rounded-2xl text-blue-900 border border-blue-200 text-center w-full max-w-5xl shadow-sm text-xl leading-relaxed">
+                    <strong>Engineering Implication:</strong> Households situated near or downhill from these historically mapped zones absolutely cannot utilize standard soak pits, as effluent will pool to the surface immediately during the monsoon. Above-ground vaults are the only viable solution here.
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Engineering & Feasibility</span></div>
+                <div class="ioe-footer-page-num">20</div>
+            </div>
+        </div>
+
+        
+
+        <!-- ================= SLIDE 17: CONSTRUCTION LOGISTICS ================= -->
+        <div class="ioe-slide" data-index="20">
+            <div class="ioe-header">
+                <div class="ioe-title">Construction Logistics & Access</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 h-full items-center">
+                    <div class="flex flex-col bg-slate-100 p-8 rounded-3xl shadow-inner border border-slate-200 h-full justify-center text-center">
+                        <i class="fas fa-truck-loading text-[8rem] text-slate-400 mb-6"></i>
+                        <h3 class="text-3xl font-bold text-slate-700 mb-4">The Final Mile Hurdle</h3>
+                        <p class="text-xl text-slate-600 leading-relaxed px-4">
+                            Infrastructure delivery is severely hampered not just by the macro-terrain, but by the micro-access paths to individual household plots.
+                        </p>
+                    </div>
+
+                    <div class="space-y-8 flex flex-col justify-center">
+                        <div class="bg-white p-8 rounded-2xl border-l-[10px] border-slate-600 shadow-xl">
+                            <h4 class="font-bold text-slate-800 text-2xl mb-3"><i class="fas fa-road mr-3 text-slate-500"></i>Poor Road Conditions</h4>
+                            <p class="text-xl text-slate-700 leading-relaxed">
+                                Access roads to the settlement are hazardous, particularly for heavy transport or even two-wheelers, which restricts the delivery of large bulk construction materials directly to the site.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-2xl border-l-[10px] border-orange-500 shadow-xl">
+                            <h4 class="font-bold text-slate-800 text-2xl mb-3"><i class="fas fa-people-carry mr-3 text-orange-500"></i>Manual Portering Requirement</h4>
+                            <p class="text-xl text-slate-700 leading-relaxed">
+                                Because trucks must drop materials far from the actual construction plots, intense manual portering ("sweat equity") will be required to haul cement, rebar, and aggregate up and down the steep paths to each household. This necessitates extreme community coordination.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Engineering & Feasibility</span></div>
+                <div class="ioe-footer-page-num">21</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 18: BIO-ENGINEERING (+ Font Size on content) ================= -->
+        <div class="ioe-slide" data-index="21">
+            <div class="ioe-header">
+                <div class="ioe-title">Bio-Engineering Solutions: Vetiver Grass</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content">
+                <p class="text-2xl text-slate-700 mb-8 text-center bg-green-50 p-5 rounded-2xl border border-green-200">
+                    Integrating physical construction with natural, ecological solutions to maximize budget and community impact.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 h-full">
+                    <div class="bg-white p-8 rounded-3xl shadow-xl border-t-[10px] border-green-600 flex flex-col h-full justify-center">
+                        <div class="flex items-center mb-6 border-b-4 border-green-100 pb-4">
+                            <i class="fas fa-leaf text-5xl text-green-600 mr-5"></i>
+                            <h3 class="text-3xl font-bold text-slate-800">The Stabilization Problem</h3>
+                        </div>
+                        <p class="text-2xl text-slate-700 leading-relaxed mb-6">
+                            Physical dry-stone retaining walls are highly effective but expensive and require moving massive amounts of heavy stone down narrow paths.
+                        </p>
+                        <div class="bg-green-50 p-6 rounded-2xl border border-green-200 flex-grow shadow-inner">
+                            <h4 class="font-bold text-green-900 text-2xl mb-3">The Vetiver Solution</h4>
+                            <p class="text-xl text-slate-700 leading-relaxed">
+                                Integration of <strong>Vetiver Grass</strong> planting is highly recommended. Its massive, deep root systems (growing up to 3 meters deep) act as a low-cost, highly effective "living nail" to bind and stabilize the loose red clay slopes behind and around the new toilet units, preventing minor landslides without concrete.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Conceptual Vetiver Diagram -->
+                    <div class="flex flex-col items-center justify-center bg-sky-50 rounded-3xl border border-sky-200 overflow-hidden relative shadow-lg min-h-[300px]">
+                        <div class="w-full h-1/2 bg-blue-100 flex items-end justify-center relative">
+                            <!-- Grass shoots -->
+                            <div class="flex space-x-2 pb-2 z-10">
+                                <div class="w-2 h-16 bg-green-500 rounded-t-full transform -rotate-12"></div>
+                                <div class="w-2 h-20 bg-green-600 rounded-t-full transform -rotate-6"></div>
+                                <div class="w-2 h-24 bg-green-500 rounded-t-full"></div>
+                                <div class="w-2 h-20 bg-green-600 rounded-t-full transform rotate-6"></div>
+                                <div class="w-2 h-16 bg-green-500 rounded-t-full transform rotate-12"></div>
+                            </div>
+                            <div class="absolute bottom-2 right-2 bg-white px-2 py-1 text-xs font-bold text-green-700 rounded shadow">Surface Grass</div>
+                        </div>
+                        <div class="w-full h-1/2 bg-amber-800 flex justify-center relative overflow-hidden">
+                            <!-- Roots -->
+                            <div class="flex space-x-1 pt-2 opacity-80">
+                                <div class="w-1 h-32 bg-amber-200 transform -rotate-[20deg] rounded-b-full"></div>
+                                <div class="w-1 h-40 bg-amber-300 transform -rotate-6 rounded-b-full"></div>
+                                <div class="w-1 h-48 bg-amber-200 rounded-b-full"></div>
+                                <div class="w-1 h-48 bg-amber-200 transform rotate-2 rounded-b-full"></div>
+                                <div class="w-1 h-40 bg-amber-300 transform rotate-12 rounded-b-full"></div>
+                                <div class="w-1 h-32 bg-amber-200 transform rotate-[25deg] rounded-b-full"></div>
+                            </div>
+                            <div class="absolute top-2 right-2 bg-white px-2 py-1 text-xs font-bold text-amber-900 rounded shadow">Deep Root "Nails" (up to 3m)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Engineering & Feasibility</span></div>
+                <div class="ioe-footer-page-num">22</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 19: IRRIGATION INTEGRATION ================= -->
+        <div class="ioe-slide" data-index="22">
+            <div class="ioe-header">
+                <div class="ioe-title">Irrigation Integration</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content">
+                <p class="text-2xl text-slate-700 mb-10 text-center bg-blue-50 p-6 rounded-2xl border border-blue-200">
+                    With 29.2% facing severe food insecurity, addressing water inequality for agriculture is a crucial secondary engineering goal.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 h-full">
+                    <div class="flex flex-col items-center justify-center bg-white rounded-3xl border border-slate-200 shadow-2xl p-8 relative overflow-hidden">
+                        <i class="fas fa-seedling text-[10rem] text-blue-100 absolute -top-4 -right-4"></i>
+                        <h3 class="text-3xl font-bold text-[#003366] mb-6 z-10 w-full text-left">The Unused Potential</h3>
+                        <p class="text-xl text-slate-700 leading-relaxed z-10">
+                            Currently, large tracts of land at the settlement's edge remain uncultivated due to lack of irrigation. Water scarcity limits farming solely to the monsoon period. The existing metered water systems are underutilized due to cost constraints for bulk watering.
+                        </p>
+                    </div>
+
+                    <div class="bg-blue-600 p-8 rounded-3xl shadow-2xl flex flex-col justify-center text-white">
+                        <h4 class="font-bold text-3xl mb-6 border-b-2 border-blue-400 pb-3"><i class="fas fa-water mr-3 text-blue-300"></i>The Systemic Solution</h4>
+                        <p class="text-xl text-blue-100 leading-relaxed mb-6">
+                            By re-purposing these metered sources and connecting them to highly efficient <strong>drip and micro-sprinkler irrigation systems</strong>, water usage is minimized while maximizing crop yield.
+                        </p>
+                        <div class="bg-white text-blue-900 p-6 rounded-xl font-bold text-lg shadow-lg">
+                            <i class="fas fa-recycle mr-2 text-green-600"></i> The Circular Economy: 
+                            <span class="font-normal block mt-2">This irrigation strategy becomes exponentially more effective when combined with the safe, nutrient-rich agricultural compost generated by the new Eco-San (UDDT) toilets.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Engineering & Feasibility</span></div>
+                <div class="ioe-footer-page-num">23</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 20: DESIGN MATRIX ================= -->
+        <div class="ioe-slide" data-index="23">
+            <div class="ioe-header">
+                <div class="ioe-title">Design Suitability Matrix</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content flex flex-col justify-center">
+                <p class="text-2xl text-slate-700 mb-10 text-center">
+                    Solving for: <strong class="text-red-600">Water Scarcity</strong> + <strong class="text-amber-600">Impermeable Red Clay</strong> + <strong class="text-blue-600">Sloped Terrain</strong>
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- UDDT -->
+                    <div class="bg-green-50 border-4 border-green-500 rounded-3xl p-8 shadow-2xl relative flex flex-col transform transition hover:-translate-y-2">
+                        <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-2 text-sm font-bold rounded-full uppercase tracking-wider shadow">Highly Rec.</div>
+                        <h3 class="text-3xl font-bold text-green-900 mb-4 mt-6 text-center"><i class="fas fa-leaf mr-3"></i>Eco-San (UDDT)</h3>
+                        <p class="text-xl text-slate-700 mb-8 flex-grow text-center">Urine-Diverting Dry Toilet. Separates waste at source into above-ground vaults.</p>
+                        <div class="bg-white p-5 rounded-xl border border-green-200 text-lg text-slate-700 leading-relaxed shadow-sm">
+                            <strong>Why it fits:</strong> ZERO flush water needed. Bypasses clay impermeability entirely. Safe from deep excavation risks. Yields usable compost.
+                        </div>
+                    </div>
+
+                    <!-- Septic -->
+                    <div class="bg-blue-50 border-4 border-blue-400 rounded-3xl p-8 shadow-xl flex flex-col relative opacity-95">
+                        <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white px-6 py-2 text-sm font-bold rounded-full uppercase tracking-wider shadow">Conditional</div>
+                        <h3 class="text-3xl font-bold text-blue-900 mb-4 mt-6 text-center"><i class="fas fa-water mr-3"></i>Septic + Wetland</h3>
+                        <p class="text-xl text-slate-700 mb-8 flex-grow text-center">Sealed septic tank flowing into a shallow constructed reed bed.</p>
+                        <div class="bg-white p-5 rounded-xl border border-blue-200 text-lg text-slate-700 leading-relaxed shadow-sm">
+                            <strong>Why it fits:</strong> Surface level management. Clay acts as a natural liner. <em>But</em> requires high water volume and flat space.
+                        </div>
+                    </div>
+
+                    <!-- Pour Flush -->
+                    <div class="bg-red-50 border-4 border-red-300 rounded-3xl p-8 shadow-lg flex flex-col relative opacity-85">
+                        <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-slate-500 text-white px-6 py-2 text-sm font-bold rounded-full uppercase tracking-wider shadow">Not Rec.</div>
+                        <h3 class="text-3xl font-bold text-slate-700 mb-4 mt-6 text-center"><i class="fas fa-times-circle mr-3"></i>Pour-Flush ET Mound</h3>
+                        <p class="text-xl text-slate-700 mb-8 flex-grow text-center">Pumped effluent into a large engineered sand mound relying on transpiration.</p>
+                        <div class="bg-white p-5 rounded-xl border border-red-200 text-lg text-slate-700 leading-relaxed shadow-sm">
+                            <strong>Why it fails:</strong> Constructing level mounds on steep slopes severely risks landslides. Economically unfeasible to import sand.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Engineering & Feasibility</span></div>
+                <div class="ioe-footer-page-num">24</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 21: ECO-SAN CONCEPT ================= -->
+        <div class="ioe-slide" data-index="24">
+            <div class="ioe-header">
+                <div class="ioe-title">The Eco-San Concept (UDDT) Breakown</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content flex flex-col items-center justify-center">
+                <div class="w-full max-w-6xl bg-white p-10 rounded-3xl shadow-2xl border border-slate-200 flex items-center h-full">
+                    
+                    <!-- Photo -->
+                    <div class="w-1/2 relative h-[400px] rounded-2xl overflow-hidden shadow-inner">
+                        <img src="uddt.jpg" alt="UDDT Eco-San Toilet" class="w-full h-full object-cover rounded-2xl">
+                    </div>
+
+                    <!-- Explanatory Text -->
+                    <div class="w-1/2 pl-12">
+                        <h3 class="text-4xl font-black text-green-700 mb-6 font-serif">Urine-Diverting Dry Toilet</h3>
+                        <ul class="space-y-6 text-xl text-slate-700">
+                            <li><strong class="text-slate-900">Waterless:</strong> Requires absolutely zero flush water, solving the hauling burden for the 50% of households far from taps.</li>
+                            <li><strong class="text-slate-900">Source Separation:</strong> A specialized pan diverts urine (for evapotranspiration) and feces (into the vault).</li>
+                            <li><strong class="text-slate-900">Safe Vaults:</strong> Built <em>above ground</em>. This completely bypasses the dangers of excavating into impermeable, expansive red clay.</li>
+                            <li><strong class="text-slate-900">Composting:</strong> Feces are dehydrated using household ash, eventually yielding safe agricultural compost for farming.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Engineering & Feasibility</span></div>
+                <div class="ioe-footer-page-num">25</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 25: PHOTO - 5.jpg ================= -->
+        <div class="ioe-slide" data-index="25">
+            <div class="ioe-header">
+                <div class="ioe-title">UDDT Design</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content flex items-center justify-center bg-slate-50 p-6">
+                <img src="5.jpg" alt="UDDT Design Field Photo" class="max-w-full max-h-full object-contain rounded-2xl shadow-2xl">
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Engineering &amp; Feasibility</span></div>
+                <div class="ioe-footer-page-num">26</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 22: SOCIAL DYNAMICS ================= -->
+        <div class="ioe-slide" data-index="26">
+            <div class="ioe-header">
+                <div class="ioe-title">Institutional Capability & Social Dynamics</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 h-full">
+                    <div class="space-y-8 flex flex-col justify-center">
+                        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-md border-l-[10px] border-red-500">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-3"><i class="fas fa-university text-red-500 mr-3"></i>Governance Gap</h3>
+                            <p class="text-xl text-slate-700 leading-relaxed"><strong>50%</strong> report "Weak" Ward relations and 75% feel budget distribution is unfair. Project team must act as a formal mediator to ensure municipal buy-in without alienating locals.</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-md border-l-[10px] border-green-500">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-3"><i class="fas fa-users-cog text-green-500 mr-3"></i>Grassroots Management</h3>
+                            <p class="text-xl text-slate-700 leading-relaxed"><strong>100%</strong> consensus on active Women's Groups. Bypass top-down contracts; partner directly with these groups to coordinate daily volunteer rosters and material drops.</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-md border-l-[10px] border-pink-500">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-3"><i class="fas fa-clipboard-check text-pink-500 mr-3"></i>Gender-Centric Handover</h3>
+                            <p class="text-xl text-slate-700 leading-relaxed">Because men hold veto power but women face the burdens, final commissioning <strong>mandates physical sign-off by the female head</strong> of household.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-[#003366] text-white rounded-3xl p-10 text-center flex flex-col justify-center items-center shadow-2xl relative overflow-hidden">
+                        <i class="fas fa-fist-raised text-[12rem] text-blue-800 absolute -bottom-8 -right-8 opacity-40"></i>
+                        <h3 class="text-4xl font-black text-blue-200 mb-4 z-10">Resource Mobilization</h3>
+                        <div class="text-8xl font-black text-white mb-4 z-10">70.8%</div>
+                        <div class="bg-white text-[#003366] py-2 px-6 rounded-full font-bold text-2xl shadow-lg z-10 mb-6 uppercase tracking-widest">"Sweat Equity" Asset</div>
+                        <p class="text-2xl text-blue-100 z-10 max-w-sm leading-relaxed">
+                            of the community is ready to provide physical labor and porter local materials.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Conclusion</span></div>
+                <div class="ioe-footer-page-num">27</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 23: RISK REGISTER ================= -->
+        <div class="ioe-slide" data-index="27">
+            <div class="ioe-header">
+                <div class="ioe-title">Overall Risk Register</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content flex flex-col justify-center">
+                <div class="w-full bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-[#003366] text-white text-xl">
+                                <th class="p-6 border-b font-bold w-1/5">Category</th>
+                                <th class="p-6 border-b font-bold w-1/3">Identified Risk</th>
+                                <th class="p-6 border-b font-bold text-center w-1/12">Impact</th>
+                                <th class="p-6 border-b font-bold">Proposed Mitigation Strategy</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-xl text-slate-700">
+                            <tr class="hover:bg-slate-50 border-b transition">
+                                <td class="p-6 font-bold text-slate-800 bg-slate-50">Geotechnical</td>
+                                <td class="p-6">Expansive red clay causes foundation cracking.</td>
+                                <td class="p-6 text-center"><span class="bg-red-100 text-red-800 px-3 py-1 rounded text-sm font-bold uppercase">High</span></td>
+                                <td class="p-6">Mandate continuous strip footings with 150mm sand/gravel cushion and RCC plinth bands.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 border-b transition">
+                                <td class="p-6 font-bold text-slate-800 bg-slate-50">Geotechnical</td>
+                                <td class="p-6">Standard soak pits overflow due to clay impermeability.</td>
+                                <td class="p-6 text-center"><span class="bg-red-100 text-red-800 px-3 py-1 rounded text-sm font-bold uppercase">High</span></td>
+                                <td class="p-6">Strictly pivot to UDDT (waterless) or surface-level constructed wetlands.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 border-b transition">
+                                <td class="p-6 font-bold text-slate-800 bg-slate-50">Topographical</td>
+                                <td class="p-6">Landslides/erosion during monsoon on sloped plots.</td>
+                                <td class="p-6 text-center"><span class="bg-red-100 text-red-800 px-3 py-1 rounded text-sm font-bold uppercase">High</span></td>
+                                <td class="p-6">Construct dry-stone retaining walls; plant Vetiver grass; aggressive surface water grading.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 border-b transition">
+                                <td class="p-6 font-bold text-slate-800 bg-slate-50">Financial</td>
+                                <td class="p-6">Extreme poverty prevents households from funding toilets.</td>
+                                <td class="p-6 text-center"><span class="bg-red-100 text-red-800 px-3 py-1 rounded text-sm font-bold uppercase">High</span></td>
+                                <td class="p-6">Shift contribution model entirely to "sweat equity" (labor and local stone) rather than cash.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 border-b transition">
+                                <td class="p-6 font-bold text-slate-800 bg-slate-50">Institutional</td>
+                                <td class="p-6">Weak relationship with Ward/Palika halts construction.</td>
+                                <td class="p-6 text-center"><span class="bg-amber-100 text-amber-800 px-3 py-1 rounded text-sm font-bold uppercase">Med</span></td>
+                                <td class="p-6">Project team acts as formal mediator, keeping local govt informed while operating grassroots.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="p-6 font-bold text-slate-800 bg-slate-50">Social</td>
+                                <td class="p-6">Facilities fail to meet women's specific hygiene needs.</td>
+                                <td class="p-6 text-center"><span class="bg-amber-100 text-amber-800 px-3 py-1 rounded text-sm font-bold uppercase">Med</span></td>
+                                <td class="p-6">Mandate female household sign-off on final design; ensure internal locks & water storage.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Conclusion</span></div>
+                <div class="ioe-footer-page-num">28</div>
+            </div>
+        </div>
+<div class="ioe-slide" data-index="28">
+    <div class="ioe-header">
+        <div class="ioe-title">Project Field Photo</div>
+        <div class="slide-logo-container"></div>
+    </div>
+    <div class="ioe-header-line"></div>
+    <div class="ioe-content flex items-center justify-center bg-slate-50 p-6">
+        <img src="1.jpg" alt="Project Field Photo" class="max-w-full max-h-full object-contain rounded-2xl shadow-2xl">
+    </div>
+    <div class="ioe-footer">
+        <div class="ioe-footer-accent-left"></div>
+        <div class="ioe-footer-main"><span class="ioe-footer-text">Bhadaure Eco-Sanitation Project</span></div>
+        <div class="ioe-footer-page-num">29</div>
+    </div>
+</div>
+        <!-- ================= SLIDE 24: CONCLUSION ================= -->
+        <div class="ioe-slide" data-index="29">
+            <div class="ioe-content flex flex-col items-center justify-center h-full text-center bg-gradient-to-br from-slate-50 to-blue-50">
+                <div class="flex items-center gap-12 mb-12 bg-white p-10 rounded-3xl shadow-2xl border border-slate-100">
+                    <img src="wl.jpg" alt="WorldLink" class="h-20 object-contain">
+                    <div class="h-24 w-1 bg-slate-300"></div>
+                    <img src="logo.svg" alt="TU Logo" class="h-24 w-24 object-contain">
+                </div>
+                
+                <h1 class="text-7xl font-black text-[#003366] mb-8">Phase II Transition Ready</h1>
+                <p class="text-4xl text-slate-600 font-serif italic mb-16">Thank you for your attention.</p>
+                
+                <div class="w-64 h-4 bg-gradient-to-r from-[#003366] via-[#b30000] to-[#0072bc] mb-12 rounded"></div>
+                
+                <div class="bg-white p-10 rounded-3xl shadow-lg border border-slate-200">
+                    <p class="text-3xl text-slate-800 font-bold tracking-widest uppercase mb-3">Bhadaure Eco-Sanitation Team</p>
+                    <p class="text-2xl text-slate-500">Institute of Engineering, Pulchowk Campus | March 2026</p>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main">
+                    <span class="ioe-footer-text">Bhadaure Eco-Sanitation Project</span>
+                    <span class="text-white text-xl font-normal">End of Presentation</span>
+                </div>
+                <div class="ioe-footer-page-num">30</div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Register ChartDataLabels plugin globally
+        Chart.register(ChartDataLabels);
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.ioe-slide');
+        const totalSlides = slides.length;
+        
+        // Track rendered charts to avoid re-rendering
+        const chartsRendered = {
+            family: false, ethnicity: false, gender: false, 
+            income: false, food: false, sanitation: false, 
+            wash: false, water: false, priorities: false
+        };
+
+        window.onload = function() {
+            // Inject Dual Logos into headers
+            const template = document.getElementById('logos-template');
+            const templateHTML = template.outerHTML.replace('id="logos-template"', '').replace('class="hidden dual-logos"', 'class="dual-logos"');
+            document.querySelectorAll('.slide-logo-container').forEach(el => { el.innerHTML = templateHTML; });
+
+            // Global Chart Defaults for larger font sizes
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            Chart.defaults.color = '#475569';
+            Chart.defaults.font.size = 18; 
+
+            // Set slide 0 scaling for the first cover page (reduce by 10%)
+            const slide0Content = document.querySelector('.ioe-slide[data-index="0"] .ioe-content');
+            if (slide0Content) {
+                slide0Content.style.transform = 'scale(0.9)';
+                slide0Content.style.transformOrigin = 'center center';
+            }
+
+            updateUI();
+        };
+
+        function updateUI() {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide].classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById(`nav-${currentSlide}`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            // Render chart ONLY when slide becomes active
+            setTimeout(() => {
+                if (currentSlide === 3 && !chartsRendered.family) { renderFamilyChart(); chartsRendered.family = true; }
+                if (currentSlide === 4 && !chartsRendered.ethnicity) { renderEthnicityChart(); chartsRendered.ethnicity = true; }
+                if (currentSlide === 5 && !chartsRendered.gender) { renderGenderChart(); chartsRendered.gender = true; }
+                if (currentSlide === 6 && !chartsRendered.income) { renderIncomeChart(); chartsRendered.income = true; }
+                if (currentSlide === 7 && !chartsRendered.food) { renderFoodChart(); chartsRendered.food = true; }
+                if (currentSlide === 8 && !chartsRendered.sanitation) { renderSanitationChart(); chartsRendered.sanitation = true; }
+                if (currentSlide === 9 && !chartsRendered.wash) { renderWASHImpactsChart(); chartsRendered.wash = true; }
+                if (currentSlide === 10 && !chartsRendered.water) { renderWaterChart(); chartsRendered.water = true; }
+                if (currentSlide === 11 && !chartsRendered.priorities) { renderPrioritiesChart(); chartsRendered.priorities = true; }
+            }, 150);
+        }
+
+        function nextSlide() { if (currentSlide < totalSlides - 1) { currentSlide++; updateUI(); } }
+        function prevSlide() { if (currentSlide > 0) { currentSlide--; updateUI(); } }
+        function goToSlide(index) { if (index >= 0 && index < totalSlides) { currentSlide = index; updateUI(); } }
+        
+        document.addEventListener('keydown', (e) => { 
+            if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+            if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+        });
+
+        /* ================= CHARTS INITIALIZATION ================= */
+        // Default datalabel config for pie/doughnut charts
+        const defaultPieDataLabels = {
+            color: '#fff',
+            font: { weight: 'bold', size: 20 },
+            formatter: (value) => value + '%'
+        };
+
+        function renderFamilyChart() {
+            const ctx = document.getElementById('chart-family-type');
+            if(!ctx) return;
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['Nuclear Families', 'Joint Families'],
+                    datasets: [{
+                        data: [87.0, 13.0],
+                        backgroundColor: ['#0284c7', '#f59e0b'],
+                        borderWidth: 2, borderColor: '#ffffff'
+                    }]
+                },
+                options: { 
+                    responsive: true, maintainAspectRatio: false, 
+                    plugins: { 
+                        legend: { position: 'bottom', labels: { font: {size: 18} } },
+                        datalabels: defaultPieDataLabels
+                    } 
+                }
+            });
+        }
+
+        function renderEthnicityChart() {
+            const ctx = document.getElementById('chart-ethnicity');
+            if(!ctx) return;
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Sarki', 'Kami'],
+                    datasets: [{
+                        data: [54.2, 45.8],
+                        backgroundColor: ['#0072bc', '#b30000'],
+                        borderWidth: 3, borderColor: '#ffffff', hoverOffset: 5
+                    }]
+                },
+                options: { 
+                    responsive: true, maintainAspectRatio: false, 
+                    plugins: { 
+                        legend: { position: 'bottom', labels: { font: {size: 18} } },
+                        datalabels: defaultPieDataLabels
+                    } 
+                }
+            });
+        }
+
+        function renderGenderChart() {
+            const ctx = document.getElementById('chart-gender');
+            if(!ctx) return;
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Survey Respondents', 'Head of Household'],
+                    datasets: [
+                        { label: 'Female', data: [70.8, 17.4], backgroundColor: '#d946ef', borderRadius: 4 },
+                        { label: 'Male', data: [29.2, 82.6], backgroundColor: '#0ea5e9', borderRadius: 4 }
+                    ]
+                },
+                options: { 
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { 
+                        legend: { position: 'top', labels: { font: {size: 18} } },
+                        datalabels: {
+                            color: '#fff',
+                            font: { weight: 'bold', size: 18 },
+                            formatter: (value) => value + '%',
+                            anchor: 'end',
+                            align: 'bottom',
+                            offset: 5
+                        }
+                    },
+                    scales: { 
+                        y: { max: 100, ticks: { callback: v => v + '%', font: {size: 16} } },
+                        x: { ticks: {font: {size: 18, weight: 'bold'}} }
+                    }
+                }
+            });
+        }
+
+        function renderIncomeChart() {
+            const ctx = document.getElementById('chart-income');
+            if(!ctx) return;
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['< 5,000', '5k - 15k', '15k - 30k', '> 30,000'],
+                    datasets: [{
+                        label: '% of Households',
+                        data: [16.7, 29.2, 24.9, 29.2],
+                        backgroundColor: ['#ef4444', '#f59e0b', '#3b82f6', '#10b981'],
+                        borderRadius: 4
+                    }]
+                },
+                options: { 
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { 
+                        legend: { display: false },
+                        datalabels: {
+                            color: '#1e293b',
+                            font: { weight: 'bold', size: 18 },
+                            formatter: (value) => value + '%',
+                            anchor: 'end',
+                            align: 'top',
+                            offset: 4
+                        }
+                    },
+                    scales: { 
+                        y: { max: 40, title: { display: true, text: '% of Households', font: {size: 18, weight: 'bold'} }, ticks: { callback: v => v + '%', font: {size: 16} } },
+                        x: { ticks: {font: {size: 16, weight: 'bold'}} }
+                    }
+                }
+            });
+        }
+
+        function renderFoodChart() {
+            const ctx = document.getElementById('chart-food');
+            if(!ctx) return;
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['< 6 Months (Severe)', '6 - 11 Months', '12+ Months (Secure)'],
+                    datasets: [{
+                        data: [29.2, 41.6, 29.2],
+                        backgroundColor: ['#ef4444', '#f59e0b', '#10b981'],
+                        borderWidth: 2, borderColor: '#ffffff'
+                    }]
+                },
+                options: { 
+                    responsive: true, maintainAspectRatio: false, 
+                    plugins: { 
+                        legend: { position: 'bottom', labels: { font: {size: 18} } },
+                        datalabels: defaultPieDataLabels
+                    } 
+                }
+            });
+        }
+
+        function renderSanitationChart() {
+            const ctx = document.getElementById('chart-sanitation');
+            if(!ctx) return;
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Private Toilets', 'Shared Facilities', 'Open Defecation'],
+                    datasets: [{
+                        data: [62.5, 29.2, 8.3],
+                        backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
+                        borderWidth: 3, borderColor: '#ffffff', cutout: '60%'
+                    }]
+                },
+                options: { 
+                    responsive: true, maintainAspectRatio: false, 
+                    plugins: { 
+                        legend: { position: 'bottom', labels: { font: {size: 18} } },
+                        datalabels: {
+                            color: '#fff',
+                            font: { weight: 'bold', size: 18 },
+                            formatter: (value) => value + '%',
+                            anchor: 'center',
+                            align: 'center'
+                        }
+                    } 
+                }
+            });
+        }
+
+        // VERTICAL BAR CHART FIX FOR GENDERED IMPACTS
+        function renderWASHImpactsChart() {
+            const ctx = document.getElementById('chart-wash-impacts');
+            if(!ctx) return;
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Menstrual Hygiene', 'Water Carrying', 'Lack of Privacy', 'Safety at Night'],
+                    datasets: [{
+                        label: '% Reporting Vulnerability',
+                        data: [54.2, 33.3, 28.0, 25.0],
+                        backgroundColor: ['#ec4899', '#3b82f6', '#a855f7', '#f59e0b'],
+                        borderRadius: 4
+                    }]
+                },
+                options: { 
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { 
+                        legend: { display: false },
+                        datalabels: {
+                            color: '#1e293b',
+                            font: { weight: 'bold', size: 16 },
+                            formatter: (value) => value + '%',
+                            anchor: 'end',
+                            align: 'top',
+                            offset: 4
+                        }
+                    },
+                    scales: { 
+                        y: { max: 70, ticks: { callback: v => v + '%', font: {size: 14} } },
+                        x: { ticks: {font: {size: 14, weight: 'bold'}} }
+                    }
+                }
+            });
+        }
+
+        function renderWaterChart() {
+            const ctx = document.getElementById('chart-water');
+            if(!ctx) return;
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['Up to 5 Minutes', 'More than 5 Minutes'],
+                    datasets: [{
+                        data: [50, 50],
+                        backgroundColor: ['#10b981', '#ef4444'],
+                        borderWidth: 2, borderColor: '#ffffff'
+                    }]
+                },
+                options: { 
+                    responsive: true, maintainAspectRatio: false, 
+                    plugins: { 
+                        legend: { position: 'bottom', labels: { font: {size: 18} } },
+                        datalabels: defaultPieDataLabels
+                    } 
+                }
+            });
+        }
+
+        function renderPrioritiesChart() {
+            const ctx = document.getElementById('chart-priorities');
+            if(!ctx) return;
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Toilet/Sanitation', 'Education', 'Food Insecurity', 'Unemployment'],
+                    datasets: [{
+                        label: 'Priority Score (%)',
+                        data: [42.0, 41.7, 33.3, 10.5],
+                        backgroundColor: ['#003366', '#3b82f6', '#f59e0b', '#94a3b8'],
+                        borderRadius: 4
+                    }]
+                },
+                options: { 
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { 
+                        legend: { display: false },
+                        datalabels: {
+                            color: '#1e293b',
+                            font: { weight: 'bold', size: 16 },
+                            formatter: (value) => value + '%',
+                            anchor: 'end',
+                            align: 'top',
+                            offset: 4
+                        }
+                    },
+                    scales: { 
+                        y: { max: 55, ticks: { callback: v => v + '%', font: {size: 14} } },
+                        x: { ticks: {font: {size: 15, weight: 'bold'}} }
+                    }
+                }
+            });
+        }
+    </script>
+
+<!-- Draw/Annotate toggle -->
+<script>
+/* Draw Anywhere – session-only, zero persistence */
+(function () {
+  'use strict';
+  var on = false, drawing = false, erasing = false;
+  var COLORS = ['#e63946','#1a365d','#2d6a4f','#e67e22','#7c3aed','#000'];
+  var color = COLORS[0], penW = 3;
+  var strokes = [];  // finished: [{c,w,er,p:[x,y,x,y,...]}]
+  var pts = [];      // current stroke points (flat: x,y,x,y,...)
+  var drawn = 0;     // how many points already rendered
+  var raf = 0;
+
+  /* --- CSS --- */
+  var st = document.createElement('style');
+  st.textContent =
+    '.dw-btn{position:fixed;bottom:70px;right:24px;z-index:10010;width:46px;height:46px;border-radius:50%;border:none;background:#1a365d;color:#fff;font-size:21px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;transition:background .15s,transform .15s}.dw-btn:hover{transform:scale(1.08)}.dw-btn.on{background:#c9a84c;color:#1a365d}' +
+    '.dw-tb{position:fixed;bottom:124px;right:24px;z-index:10010;background:#fff;border-radius:10px;padding:8px;box-shadow:0 4px 14px rgba(0,0,0,.22);display:none;flex-direction:column;gap:5px;align-items:center;font:12px/1 sans-serif;pointer-events:auto}.dw-tb.show{display:flex}' +
+    '.dw-dot{width:20px;height:20px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:.12s}.dw-dot:hover,.dw-dot.on{border-color:#222;transform:scale(1.12)}' +
+    '.dw-b{background:#f0f0f0;border:1px solid #ccc;border-radius:5px;padding:3px 8px;cursor:pointer;text-align:center;width:100%}.dw-b:hover{background:#e0e0e0}.dw-b.on{background:#1a365d;color:#fff;border-color:#1a365d}' +
+    '.dw-cv{position:fixed;top:0;left:0;width:100%;height:100%;z-index:10000;pointer-events:none;touch-action:none}.dw-cv.on{pointer-events:auto;cursor:crosshair}';
+  document.head.appendChild(st);
+
+  /* --- fixed viewport canvas (small and fast) --- */
+  var cv = document.createElement('canvas');
+  cv.className = 'dw-cv';
+  document.body.appendChild(cv);
+
+  // allow mouse wheel to scroll through the canvas
+  cv.addEventListener('wheel', function (e) {
+    window.scrollBy(0, e.deltaY);
+    paint();
+  }, { passive: true });
+  var cx = cv.getContext('2d');
+
+  function sized() {
+    var dpr = window.devicePixelRatio || 1;
+    var w = window.innerWidth, h = window.innerHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    paint();
+  }
+  sized();
+  window.addEventListener('resize', sized);
+
+  /* --- full repaint (scroll-aware): only on scroll/resize/undo --- */
+  function paint() {
+    var sx = window.scrollX, sy = window.scrollY;
+    cx.clearRect(0, 0, cv.width, cv.height);
+    for (var s = 0; s < strokes.length; s++) {
+      var sk = strokes[s], p = sk.p;
+      if (p.length < 4) continue;
+      cx.globalCompositeOperation = sk.er ? 'destination-out' : 'source-over';
+      cx.strokeStyle = sk.c;
+      cx.lineWidth = sk.er ? sk.w * 4 : sk.w;
+      cx.lineCap = 'round';
+      cx.lineJoin = 'round';
+      cx.beginPath();
+      cx.moveTo(p[0] - sx, p[1] - sy);
+      for (var i = 2; i < p.length; i += 2) cx.lineTo(p[i] - sx, p[i + 1] - sy);
+      cx.stroke();
+    }
+  }
+  window.addEventListener('scroll', paint);
+
+  /* --- UI --- */
+  var btn = document.createElement('button');
+  btn.className = 'dw-btn'; btn.title = 'Draw'; btn.innerHTML = '&#9998;';
+  document.body.appendChild(btn);
+
+  var tb = document.createElement('div'); tb.className = 'dw-tb';
+  COLORS.forEach(function (c) {
+    var d = document.createElement('div');
+    d.className = 'dw-dot' + (c === color ? ' on' : '');
+    d.style.background = c;
+    d.onclick = function () {
+      color = c; erasing = false; erBtn.classList.remove('on');
+      tb.querySelectorAll('.dw-dot').forEach(function (x) { x.classList.remove('on'); });
+      d.classList.add('on');
+    };
+    tb.appendChild(d);
+  });
+  var lbl = document.createElement('label'); lbl.textContent = 'Size'; lbl.style.cssText = 'color:#666;margin-top:2px';
+  tb.appendChild(lbl);
+  var sl = document.createElement('input');
+  sl.type = 'range'; sl.min = '1'; sl.max = '12'; sl.value = String(penW); sl.style.width = '76px';
+  sl.oninput = function () { penW = +sl.value; };
+  tb.appendChild(sl);
+
+  var erBtn = document.createElement('button'); erBtn.className = 'dw-b'; erBtn.textContent = 'Eraser';
+  erBtn.onclick = function () { erasing = !erasing; erBtn.classList.toggle('on', erasing); if (erasing) tb.querySelectorAll('.dw-dot').forEach(function (x) { x.classList.remove('on'); }); };
+  tb.appendChild(erBtn);
+
+  var unBtn = document.createElement('button'); unBtn.className = 'dw-b'; unBtn.textContent = 'Undo';
+  unBtn.onclick = function () { if (strokes.length) { strokes.pop(); paint(); } };
+  tb.appendChild(unBtn);
+
+  var clBtn = document.createElement('button'); clBtn.className = 'dw-b'; clBtn.textContent = 'Clear';
+  clBtn.onclick = function () { strokes.length = 0; paint(); };
+  tb.appendChild(clBtn);
+
+  document.body.appendChild(tb);
+
+  // stop toolbar clicks from reaching canvas
+  ['pointerdown','pointerup','pointermove'].forEach(function (ev) {
+    tb.addEventListener(ev, function (e) { e.stopPropagation(); });
+    btn.addEventListener(ev, function (e) { e.stopPropagation(); });
+  });
+
+  btn.onclick = function () {
+    on = !on;
+    btn.classList.toggle('on', on);
+    tb.classList.toggle('show', on);
+    cv.classList.toggle('on', on);
+  };
+
+  /* --- rAF render loop: draws only NEW points, never redraws old ones --- */
+  function tick() {
+    if (!drawing) { raf = 0; return; }
+    var n = pts.length;
+    if (drawn < n) {
+      var sx = window.scrollX, sy = window.scrollY;
+      // continue the existing path from last drawn point
+      if (drawn === 0) {
+        cx.beginPath();
+        cx.moveTo(pts[0] - sx, pts[1] - sy);
+        drawn = 2;
+      }
+      for (var i = drawn; i < n; i += 2) {
+        cx.lineTo(pts[i] - sx, pts[i + 1] - sy);
+      }
+      cx.stroke();
+      // continue the SAME path (no beginPath) — keeps it connected
+      drawn = n;
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  /* --- pointer handlers --- */
+  cv.addEventListener('pointerdown', function (e) {
+    if (!on || e.button !== 0 || e.target !== cv) return;
+    e.preventDefault();
+    cv.setPointerCapture(e.pointerId);
+    drawing = true;
+    // store document coords
+    var dx = e.clientX + window.scrollX, dy = e.clientY + window.scrollY;
+    pts = [dx, dy];
+    drawn = 0;
+    // set style once for whole stroke
+    cx.globalCompositeOperation = erasing ? 'destination-out' : 'source-over';
+    cx.strokeStyle = color;
+    cx.lineWidth = erasing ? penW * 4 : penW;
+    cx.lineCap = 'round';
+    cx.lineJoin = 'round';
+    // start rAF loop
+    if (!raf) raf = requestAnimationFrame(tick);
+  });
+
+  cv.addEventListener('pointermove', function (e) {
+    if (!drawing) return;
+    // just push coords — rAF will render them
+    pts.push(e.clientX + window.scrollX, e.clientY + window.scrollY);
+  });
+
+  function stop() {
+    if (!drawing) return;
+    drawing = false;
+    if (pts.length >= 4) {
+      strokes.push({ c: color, w: penW, er: erasing, p: pts.slice() });
+    }
+    pts = []; drawn = 0;
+    // full repaint to clean up
+    paint();
+  }
+  cv.addEventListener('pointerup', stop);
+  cv.addEventListener('pointercancel', stop);
+})();
+
+</script>
+
+
+
+
+
+
+
+<!-- ═══ DARK MODE JS v3 ═══ -->
+<script>
+(function(){
+  var t=document.getElementById('dmToggle'),h=document.documentElement,
+      s=localStorage.getItem('theme');
+  if(s)h.setAttribute('data-theme',s);
+  function updateIcon(){
+    if(t)t.textContent=h.getAttribute('data-theme')==='dark'?'\u2600':'\u263E';
+  }
+  updateIcon();
+  if(t){
+    t.addEventListener('click',function(){
+      var n=h.getAttribute('data-theme')==='dark'?'light':'dark';
+      h.setAttribute('data-theme',n);
+      localStorage.setItem('theme',n);
+      updateIcon();
+      fixInline(n==='dark');
+    });
+  }
+  /* Fix inline style="background:..." and style="color:..." */
+  function fixInline(dark){
+    var els=document.querySelectorAll('[style]');
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      /* Skip SVG internals */
+      if(el.namespaceURI&&el.namespaceURI.indexOf('svg')!==-1)continue;
+      if(el.closest&&el.closest('svg'))continue;
+      var st=el.style;
+      if(dark){
+        /* Background */
+        if(st.backgroundColor&&!el.getAttribute('data-dm-bg')){
+          el.setAttribute('data-dm-bg',st.backgroundColor);
+          if(lum(st.backgroundColor)>160)st.backgroundColor='#1e222a';
+        }
+        if(st.background&&!el.getAttribute('data-dm-bgf')){
+          el.setAttribute('data-dm-bgf',st.background);
+          if(lum(st.background)>160)st.background='#1e222a';
+        }
+        /* Text color */
+        if(st.color&&!el.getAttribute('data-dm-fg')){
+          el.setAttribute('data-dm-fg',st.color);
+          if(lum(st.color)<100)st.color='#d0cdc5';
+        }
+      }else{
+        if(el.getAttribute('data-dm-bg')){st.backgroundColor=el.getAttribute('data-dm-bg');el.removeAttribute('data-dm-bg');}
+        if(el.getAttribute('data-dm-bgf')){st.background=el.getAttribute('data-dm-bgf');el.removeAttribute('data-dm-bgf');}
+        if(el.getAttribute('data-dm-fg')){st.color=el.getAttribute('data-dm-fg');el.removeAttribute('data-dm-fg');}
+      }
+    }
+  }
+  /* Parse color string → luminance (0-255). Returns -1 if unparseable. */
+  function lum(c){
+    if(!c)return -1;
+    c=c.trim().toLowerCase();
+    if(c==='white'||c==='#fff'||c==='#ffffff')return 255;
+    if(c==='black'||c==='#000'||c==='#000000')return 0;
+    var m=c.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+    if(m)return(+m[1]+ +m[2]+ +m[3])/3;
+    var hx=c.match(/^#([0-9a-f]{3,8})$/);
+    if(hx){var x=hx[1];if(x.length===3)x=x[0]+x[0]+x[1]+x[1]+x[2]+x[2];
+      return(parseInt(x.substr(0,2),16)+parseInt(x.substr(2,2),16)+parseInt(x.substr(4,2),16))/3;}
+    return -1;
+  }
+  /* Apply on load if dark */
+  if(h.getAttribute('data-theme')==='dark'){
+    if(document.readyState==='loading')
+      document.addEventListener('DOMContentLoaded',function(){fixInline(true);});
+    else fixInline(true);
+  }
+})();
+</script>
+
+</body>
+</html>
