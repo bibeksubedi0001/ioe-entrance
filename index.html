@@ -2100,15 +2100,24 @@ input,select,textarea,button{
             Chart.defaults.color = '#475569';
             Chart.defaults.font.size = 18; 
 
-            // Set slide 0 scaling for the first cover page (reduce by 10%)
-            const slide0Content = document.querySelector('.ioe-slide[data-index="0"] .ioe-content');
-            if (slide0Content) {
-                slide0Content.style.transform = 'scale(0.9)';
-                slide0Content.style.transformOrigin = 'center center';
-            }
-
             updateUI();
         };
+
+        function fitSlide() {
+            const s = slides[currentSlide]; if (!s) return;
+            const c = s.querySelector('.ioe-content'); if (!c) return;
+            c.style.zoom = '';
+            const H0 = c.clientHeight;
+            c.querySelectorAll('img').forEach(im => { im.style.maxHeight = H0 + 'px'; });
+            for (let k = 0; k < 5; k++) {
+                const H = c.clientHeight, N = c.scrollHeight;
+                if (N <= H + 2) break;
+                let z = (parseFloat(c.style.zoom) || 1) * (H / N); if (z < 0.4) z = 0.4;
+                c.style.zoom = (z * 0.99).toFixed(4);
+            }
+        }
+        let _fitT;
+        window.addEventListener('resize', () => { clearTimeout(_fitT); _fitT = setTimeout(fitSlide, 150); });
 
         function updateUI() {
             slides.forEach(slide => slide.classList.remove('active'));
@@ -2121,6 +2130,8 @@ input,select,textarea,button{
                 activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
 
+            fitSlide();
+
             // Render chart ONLY when slide becomes active
             setTimeout(() => {
                 if (currentSlide === 3 && !chartsRendered.family) { renderFamilyChart(); chartsRendered.family = true; }
@@ -2132,7 +2143,9 @@ input,select,textarea,button{
                 if (currentSlide === 9 && !chartsRendered.wash) { renderWASHImpactsChart(); chartsRendered.wash = true; }
                 if (currentSlide === 10 && !chartsRendered.water) { renderWaterChart(); chartsRendered.water = true; }
                 if (currentSlide === 11 && !chartsRendered.priorities) { renderPrioritiesChart(); chartsRendered.priorities = true; }
+                fitSlide();
             }, 150);
+            setTimeout(fitSlide, 460);
         }
 
         function nextSlide() { if (currentSlide < totalSlides - 1) { currentSlide++; updateUI(); } }

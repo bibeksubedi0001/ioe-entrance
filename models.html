@@ -1076,16 +1076,31 @@ input,select,textarea,button{
     const html=tpl.outerHTML.replace('id="logos-template"','').replace('class="hidden dual-logos"','class="dual-logos"');
     document.querySelectorAll('.slide-logo-container').forEach(el=>el.innerHTML=html);
     Chart.defaults.font.family="'Inter', sans-serif"; Chart.defaults.color='#475569'; Chart.defaults.font.size=16;
-    const s0=document.querySelector('.ioe-slide[data-index="0"] .ioe-content'); if(s0){s0.style.transform='scale(0.92)';s0.style.transformOrigin='center center';}
     updateUI();
   };
+  function fitSlide(){
+    const s=slides[currentSlide]; if(!s) return;
+    const c=s.querySelector('.ioe-content'); if(!c) return;
+    c.style.zoom='';
+    const H0=c.clientHeight;
+    c.querySelectorAll('img').forEach(im=>{ im.style.maxHeight=H0+'px'; });
+    for(let k=0;k<5;k++){
+      const H=c.clientHeight, N=c.scrollHeight;
+      if(N<=H+2) break;
+      let z=(parseFloat(c.style.zoom)||1)*(H/N); if(z<0.4) z=0.4;
+      c.style.zoom=(z*0.99).toFixed(4);
+    }
+  }
   function updateUI(){
     slides.forEach(s=>s.classList.remove('active'));
     slides[currentSlide].classList.add('active');
     document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
     const a=document.getElementById('nav-'+currentSlide); if(a){a.classList.add('active');a.scrollIntoView({behavior:'smooth',block:'nearest'});}
-    setTimeout(()=>{ if(CHARTS[currentSlide]&&!chartDone[currentSlide]){ try{CHARTS[currentSlide]();}catch(e){console.warn(e);} chartDone[currentSlide]=true; } if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise();} },120);
+    fitSlide();
+    setTimeout(()=>{ if(CHARTS[currentSlide]&&!chartDone[currentSlide]){ try{CHARTS[currentSlide]();}catch(e){console.warn(e);} chartDone[currentSlide]=true; } if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise().then(fitSlide).catch(()=>{});} fitSlide(); },140);
+    setTimeout(fitSlide,460);
   }
+  let _fitT; window.addEventListener('resize',()=>{ clearTimeout(_fitT); _fitT=setTimeout(fitSlide,150); });
   function nextSlide(){ if(currentSlide<totalSlides-1){currentSlide++;updateUI();} }
   function prevSlide(){ if(currentSlide>0){currentSlide--;updateUI();} }
   function goToSlide(i){ if(i>=0&&i<totalSlides){currentSlide=i;updateUI();} }
