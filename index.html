@@ -666,10 +666,27 @@ input,select,textarea,button{
                 <i class="fas fa-exclamation-triangle w-5 text-slate-400 mr-3"></i>Risk Register
             </button>
             <button onclick="goToSlide(28)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-28">
-                <i class="fas fa-check-circle w-5 text-slate-400 mr-3"></i>Conclusion
+                <i class="fas fa-image w-5 text-slate-400 mr-3"></i>Project Field Photo
             </button>
+
+            <!-- PART 5: SANITATION DESIGN & COSTING -->
+            <div class="nav-section-header mt-2">Sanitation Design &amp; Costing</div>
+
             <button onclick="goToSlide(29)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-29">
-                <i class="fas fa-image w-5 text-slate-400 mr-3"></i>Field Photo (Conclusion)
+                <i class="fas fa-cubes w-5 text-slate-400 mr-3"></i>Leach Pit Design
+            </button>
+            <button onclick="goToSlide(30)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-30">
+                <i class="fas fa-calculator w-5 text-slate-400 mr-3"></i>Pit Cost Estimate
+            </button>
+            <button onclick="goToSlide(31)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-31">
+                <i class="fas fa-coins w-5 text-slate-400 mr-3"></i>System Options &amp; Materials
+            </button>
+
+            <!-- CLOSING -->
+            <div class="nav-section-header mt-2">Closing</div>
+
+            <button onclick="goToSlide(32)" class="nav-item w-full text-left px-5 py-3 flex items-center rounded-lg" id="nav-32">
+                <i class="fas fa-check-circle w-5 text-slate-400 mr-3"></i>Conclusion
             </button>
         </nav>
     </aside>
@@ -1841,8 +1858,192 @@ input,select,textarea,button{
         <div class="ioe-footer-page-num">29</div>
     </div>
 </div>
-        <!-- ================= SLIDE 24: CONCLUSION ================= -->
+
+        <!-- ================= SLIDE 29: LEACH PIT DESIGN ================= -->
         <div class="ioe-slide" data-index="29">
+            <div class="ioe-header">
+                <div class="ioe-title">Leach Pit Design &mdash; Dry &amp; Wet Variants</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content flex flex-col justify-center">
+                <p class="text-xl text-slate-700 mb-6 text-justify bg-white p-6 rounded-2xl shadow-sm border-l-8 border-[#003366] leading-relaxed">
+                    Two off-set leach-pit options were detailed for a <strong>5-user</strong> household. Both use a load-bearing brick ring with a <strong>honeycomb (perforated) lining</strong> for sub-surface infiltration and an <strong>RCC 1:2:4 cover slab</strong> sized for safe desludging access.
+                </p>
+                <div class="grid grid-cols-2 gap-8">
+                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-7 shadow-sm">
+                        <h3 class="text-2xl font-bold text-blue-900 mb-2"><i class="fas fa-circle-notch text-blue-500 mr-3"></i>Dry Leach Pit (single)</h3>
+                        <p class="text-lg text-slate-600 mb-4 italic">Single offset pit; excavation kept within 1.5 m depth.</p>
+                        <ul class="space-y-2 text-lg text-slate-700">
+                            <li class="flex justify-between border-b border-blue-100 pb-1"><span>Earthwork (&le;1.5 m)</span><strong>2.40 m&sup3;</strong></li>
+                            <li class="flex justify-between border-b border-blue-100 pb-1"><span>Brick lining (CM 1:6)</span><strong>0.33 m&sup3;</strong></li>
+                            <li class="flex justify-between border-b border-blue-100 pb-1"><span>Honeycomb brick</span><strong>0.48 m&sup3;</strong></li>
+                            <li class="flex justify-between border-b border-blue-100 pb-1"><span>RCC cover + reinforcement</span><strong>0.10 m&sup3; &middot; 7 kg</strong></li>
+                        </ul>
+                        <div class="mt-4 bg-white rounded-xl p-3 text-center border border-blue-200">
+                            <span class="text-base text-slate-500 uppercase tracking-wide">Works cost</span>
+                            <div class="text-2xl font-black text-blue-800">Rs 12,310</div>
+                        </div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-7 shadow-sm">
+                        <h3 class="text-2xl font-bold text-emerald-900 mb-2"><i class="fas fa-clone text-emerald-500 mr-3"></i>Wet Twin-Circular Pit</h3>
+                        <p class="text-lg text-slate-600 mb-4 italic">Two alternating pits; deeper (1.5&ndash;3.0 m) with extra leaching area.</p>
+                        <ul class="space-y-2 text-lg text-slate-700">
+                            <li class="flex justify-between border-b border-emerald-100 pb-1"><span>Earthwork (&le;1.5 m / deep)</span><strong>3.62 / 0.23 m&sup3;</strong></li>
+                            <li class="flex justify-between border-b border-emerald-100 pb-1"><span>Brick lining (CM 1:6)</span><strong>0.33 m&sup3;</strong></li>
+                            <li class="flex justify-between border-b border-emerald-100 pb-1"><span>Honeycomb brick</span><strong>0.92 m&sup3;</strong></li>
+                            <li class="flex justify-between border-b border-emerald-100 pb-1"><span>RCC cover + reinforcement</span><strong>0.10 m&sup3; &middot; 7 kg</strong></li>
+                        </ul>
+                        <div class="mt-4 bg-white rounded-xl p-3 text-center border border-emerald-200">
+                            <span class="text-base text-slate-500 uppercase tracking-wide">Works cost</span>
+                            <div class="text-2xl font-black text-emerald-800">Rs 16,795</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Sanitation Design &amp; Costing</span></div>
+                <div class="ioe-footer-page-num">30</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 30: PIT COST ESTIMATE ================= -->
+        <div class="ioe-slide" data-index="30">
+            <div class="ioe-header">
+                <div class="ioe-title">Pit &amp; Interconnection Cost Estimate</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content flex flex-col justify-center">
+                <p class="text-lg text-slate-600 mb-4 text-center">District Rate <strong>F.Y. 2082/083</strong> &middot; works rates load 3% tools + 15% overhead &amp; profit &middot; carriage = Rs 646.80/quintal (5.8 km mule + 1.1 km tractor) &middot; 13% VAT added.</p>
+                <div class="w-full bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden shrink-0">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-[#003366] text-white text-base">
+                                <th class="p-3 font-bold">Component (5 users)</th>
+                                <th class="p-3 font-bold text-right">Works (Rs)</th>
+                                <th class="p-3 font-bold text-right">Carriage (Rs)</th>
+                                <th class="p-3 font-bold text-right">VAT 13% (Rs)</th>
+                                <th class="p-3 font-bold text-right">Final (Rs)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-base text-slate-700">
+                            <tr class="border-b hover:bg-slate-50">
+                                <td class="p-3 font-bold text-slate-800">Dry leach pit</td>
+                                <td class="p-3 text-right">12,310</td>
+                                <td class="p-3 text-right">9,113</td>
+                                <td class="p-3 text-right">2,849</td>
+                                <td class="p-3 text-right font-black text-[#003366]">24,765</td>
+                            </tr>
+                            <tr class="border-b hover:bg-slate-50">
+                                <td class="p-3 font-bold text-slate-800">Wet twin-circular pit</td>
+                                <td class="p-3 text-right">16,795</td>
+                                <td class="p-3 text-right">11,965</td>
+                                <td class="p-3 text-right">3,826</td>
+                                <td class="p-3 text-right font-black text-[#003366]">33,259</td>
+                            </tr>
+                            <tr class="border-b hover:bg-slate-50">
+                                <td class="p-3 font-bold text-slate-800">Interconnection &mdash; Alt 1</td>
+                                <td class="p-3 text-right">3,313</td>
+                                <td class="p-3 text-right">869</td>
+                                <td class="p-3 text-right">561</td>
+                                <td class="p-3 text-right font-black text-[#003366]">4,876</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-bold text-slate-800">Interconnection &mdash; Alt 2</td>
+                                <td class="p-3 text-right">4,076</td>
+                                <td class="p-3 text-right">2,677</td>
+                                <td class="p-3 text-right">899</td>
+                                <td class="p-3 text-right font-black text-[#003366]">7,816</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-sm text-slate-500 mt-2 text-center">Alt 1 = 75 mm AC pipe + bifurcation chamber &middot; Alt 2 = covered brick drains (3 m) &middot; quantities at 5 users.</p>
+                <div class="grid grid-cols-3 gap-4 mt-4">
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center">
+                        <i class="fas fa-truck text-3xl text-amber-500 mb-2"></i>
+                        <div class="text-base text-slate-500 uppercase tracking-wide">Carriage burden</div>
+                        <div class="text-2xl font-black text-amber-800">~74%</div>
+                        <p class="text-sm text-slate-600 mt-1">of dry-pit works cost &mdash; 5.8 km mule haul.</p>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5 text-center">
+                        <i class="fas fa-weight-hanging text-3xl text-blue-500 mb-2"></i>
+                        <div class="text-base text-slate-500 uppercase tracking-wide">Heaviest unit</div>
+                        <div class="text-2xl font-black text-blue-800">18.5 q</div>
+                        <p class="text-sm text-slate-600 mt-1">Wet twin pit &mdash; brick &amp; mortar mass.</p>
+                    </div>
+                    <div class="bg-green-50 border border-green-200 rounded-2xl p-5 text-center">
+                        <i class="fas fa-leaf text-3xl text-green-500 mb-2"></i>
+                        <div class="text-base text-slate-500 uppercase tracking-wide">Cost lever</div>
+                        <div class="text-2xl font-black text-green-800">Local sourcing</div>
+                        <p class="text-sm text-slate-600 mt-1">Local sand/brick sharply cuts carriage.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Sanitation Design &amp; Costing</span></div>
+                <div class="ioe-footer-page-num">31</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 31: SYSTEM OPTIONS & MATERIALS ================= -->
+        <div class="ioe-slide" data-index="31">
+            <div class="ioe-header">
+                <div class="ioe-title">Complete System Options &amp; Materials</div>
+                <div class="slide-logo-container"></div>
+            </div>
+            <div class="ioe-header-line"></div>
+            <div class="ioe-content flex flex-col justify-center">
+                <div class="grid grid-cols-2 gap-8">
+                    <div class="flex flex-col">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-3"><i class="fas fa-sitemap text-[#0072bc] mr-3"></i>Complete 5-User Systems</h3>
+                        <p class="text-base text-slate-500 mb-4">One pit type + one interconnection. Final cost incl. carriage, 4% contingency &amp; 13% VAT.</p>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between bg-green-50 border-2 border-green-400 rounded-xl p-4">
+                                <div><span class="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded uppercase mr-2">Lowest</span><span class="text-lg font-bold text-slate-800">Dry pit + Alt 1 (piped + chamber)</span></div>
+                                <span class="text-2xl font-black text-green-700 whitespace-nowrap">Rs 29,641</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl p-4">
+                                <span class="text-lg font-bold text-slate-800">Dry pit + Alt 2 (covered drain)</span>
+                                <span class="text-2xl font-black text-slate-700 whitespace-nowrap">Rs 32,581</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl p-4">
+                                <span class="text-lg font-bold text-slate-800">Wet twin pit + Alt 1 (piped + chamber)</span>
+                                <span class="text-2xl font-black text-slate-700 whitespace-nowrap">Rs 38,134</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl p-4">
+                                <span class="text-lg font-bold text-slate-800">Wet twin pit + Alt 2 (covered drain)</span>
+                                <span class="text-2xl font-black text-slate-700 whitespace-nowrap">Rs 41,075</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-[#003366] text-white rounded-3xl p-8 flex flex-col">
+                        <h3 class="text-2xl font-black text-blue-200 mb-3"><i class="fas fa-boxes mr-3"></i>Materials Take-off</h3>
+                        <p class="text-base text-blue-200 mb-4">All four components &mdash; for procurement.</p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-white/10 rounded-lg p-3"><div class="text-3xl font-black">785</div><div class="text-sm text-blue-200">Bricks (class 75)</div></div>
+                            <div class="bg-white/10 rounded-lg p-3"><div class="text-3xl font-black">4.09</div><div class="text-sm text-blue-200">Cement (bags)</div></div>
+                            <div class="bg-white/10 rounded-lg p-3"><div class="text-3xl font-black">0.58</div><div class="text-sm text-blue-200">Sand (m&sup3;)</div></div>
+                            <div class="bg-white/10 rounded-lg p-3"><div class="text-3xl font-black">14.75</div><div class="text-sm text-blue-200">TMT steel (kg)</div></div>
+                            <div class="bg-white/10 rounded-lg p-3"><div class="text-3xl font-black">3</div><div class="text-sm text-blue-200">75 mm pipe (m)</div></div>
+                            <div class="bg-white/10 rounded-lg p-3"><div class="text-3xl font-black">16.6</div><div class="text-sm text-blue-200">Labour (man-days)</div></div>
+                        </div>
+                        <div class="mt-auto pt-4 text-base text-blue-100 italic border-t border-white/20">Skilled 4.82 + unskilled 11.78 man-days &mdash; community "sweat-equity" labour offsets cash cost.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="ioe-footer">
+                <div class="ioe-footer-accent-left"></div>
+                <div class="ioe-footer-main"><span class="ioe-footer-text">Sanitation Design &amp; Costing</span></div>
+                <div class="ioe-footer-page-num">32</div>
+            </div>
+        </div>
+
+        <!-- ================= SLIDE 32: CONCLUSION ================= -->
+        <div class="ioe-slide" data-index="32">
             <div class="ioe-content flex flex-col items-center justify-center h-full text-center bg-gradient-to-br from-slate-50 to-blue-50">
                 <div class="flex items-center gap-12 mb-12 bg-white p-10 rounded-3xl shadow-2xl border border-slate-100">
                     <img src="wl.jpg" alt="WorldLink" class="h-20 object-contain">
@@ -1866,7 +2067,7 @@ input,select,textarea,button{
                     <span class="ioe-footer-text">Bhadaure Eco-Sanitation Project</span>
                     <span class="text-white text-xl font-normal">End of Presentation</span>
                 </div>
-                <div class="ioe-footer-page-num">30</div>
+                <div class="ioe-footer-page-num">33</div>
             </div>
         </div>
 
